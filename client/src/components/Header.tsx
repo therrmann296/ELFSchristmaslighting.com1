@@ -22,7 +22,7 @@ export default function Header({ className = "" }: HeaderProps) {
       <div className="container mx-auto px-6 py-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex h-16 w-16 items-center justify-center rounded-lg shadow-md bg-[#ffffff0d]">
+            <div className="flex h-16 w-16 items-center justify-center">
               <img src={elfIcon} alt="E.L.F. Christmas Lighting logo" className="h-12 w-12 object-contain" />
             </div>
             <button 
