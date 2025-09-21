@@ -9,6 +9,8 @@ import bigHouse from "@assets/Galley/Houses/big house photo.png";
 import newHouse from "@assets/House2_1758492107668.jpg";
 import garlandExample from "@assets/Galley/Garland/garland example.png";
 import treeWrap from "@assets/Galley/Trees/Tree wrap.jpeg";
+import trees1 from "@assets/Trees_1758492145047.png";
+import trees2 from "@assets/Trees2_1758492147133.jpeg";
 
 interface GallerySectionProps {
   className?: string;
@@ -98,6 +100,16 @@ export default function GallerySection({ className = "" }: GallerySectionProps) 
           src: treeWrap,
           alt: "Tree wrapping with Christmas lights",
           title: "Tree Wrap Service"
+        },
+        {
+          src: trees1,
+          alt: "Winter landscape with beautifully lit trees",
+          title: "Winter Tree Lighting"
+        },
+        {
+          src: trees2,
+          alt: "Professional tree lighting installation",
+          title: "Tree Lighting Display"
         }
       ]
     }
