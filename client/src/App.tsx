@@ -6,7 +6,6 @@ import { queryClient } from "./lib/queryClient";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import ElfSection from "@/components/ElfSection";
-import KpiSection from "@/components/KpiSection";
 import ProcessSection from "@/components/ProcessSection";
 import ServicesSection from "@/components/ServicesSection";
 import GallerySection from "@/components/GallerySection";
@@ -23,7 +22,6 @@ function App() {
           <main>
             <Hero />
             <ElfSection />
-            <KpiSection />
             <ProcessSection />
             <ServicesSection />
             <GallerySection />
