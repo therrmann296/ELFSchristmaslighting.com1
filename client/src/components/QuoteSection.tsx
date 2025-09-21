@@ -122,10 +122,11 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
                         <SelectValue placeholder="Select source" />
                       </SelectTrigger>
                       <SelectContent>
+                        <SelectItem value="rock-flyer">Rock Flyer</SelectItem>
+                        <SelectItem value="yard-sign">Yard Sign</SelectItem>
+                        <SelectItem value="referral">Family/Friend</SelectItem>
                         <SelectItem value="google">Google Search</SelectItem>
                         <SelectItem value="facebook">Facebook</SelectItem>
-                        <SelectItem value="referral">Friend/Family Referral</SelectItem>
-                        <SelectItem value="nextdoor">Nextdoor</SelectItem>
                         <SelectItem value="other">Other</SelectItem>
                       </SelectContent>
                     </Select>
