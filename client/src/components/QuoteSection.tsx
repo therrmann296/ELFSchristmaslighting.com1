@@ -203,7 +203,13 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
                       rows={8}
                       value={formData.ideas}
                       onChange={(e) => handleInputChange('ideas', e.target.value)}
-                      placeholder="Tell us about any specific ideas you have, or let us design the entire display for you! We can incorporate any preferences or create something completely custom."
+                      placeholder="Tell us about any specific ideas you have, or let us design the entire display for you! We can incorporate any preferences or create something completely custom.
+
+Reference gallery for inspiration:
+• Roof lighting - gutter lining, ridge lining, dormer lining and more
+• Ground stake lighting - great for highlighting a walkway
+• Garland - great for columns and over walkways
+• Wreaths/ribbons - great for doors, windows, peaks"
                       data-testid="textarea-ideas"
                     />
                   </div>
