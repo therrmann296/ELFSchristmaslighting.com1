@@ -179,8 +179,17 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
   return (
     <section className={`relative overflow-hidden py-16 ${className}`}>
       <div 
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${goldSnowflakesImage})` }}
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ 
+          backgroundImage: `url(${goldSnowflakesImage})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center center',
+          filter: 'contrast(1.05) saturate(1.1) brightness(1.02)',
+          transform: 'translateZ(0)',
+          backfaceVisibility: 'hidden',
+          WebkitBackfaceVisibility: 'hidden',
+          WebkitTransform: 'translateZ(0)'
+        } as React.CSSProperties}
       />
       <SnowflakeAnimation />
       <div className="container relative mx-auto px-6">
