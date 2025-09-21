@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import heroImage from "@assets/high res background_1758439707941.png";
+import houseImage from "@assets/image_1758489061671.png";
 
 interface HeroProps {
   className?: string;
@@ -22,7 +23,7 @@ export default function Hero({ className = "" }: HeroProps) {
       <div className="absolute inset-0 bg-gradient-to-b from-black/45 to-black/55" />
       
       <div className="container relative mx-auto px-6 py-18">
-        <div className="grid grid-cols-1 gap-9 items-center min-h-[75vh]">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-9 items-center min-h-[75vh]">
           <div className="space-y-4 text-white">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold leading-tight">
               Seattle's Most Magical Christmas Light Displays, Made Effortless
@@ -63,6 +64,17 @@ export default function Hero({ className = "" }: HeroProps) {
                 <strong>– Jared L.</strong>
                 <span>★★★★★</span>
               </div>
+            </div>
+          </div>
+          
+          <div className="relative flex justify-center lg:justify-end">
+            <div className="relative max-w-md w-full">
+              <img 
+                src={houseImage} 
+                alt="Beautiful Christmas light display on house by ELF Christmas Lighting"
+                className="w-full h-auto rounded-lg shadow-lg"
+                data-testid="img-hero-house"
+              />
             </div>
           </div>
         </div>
