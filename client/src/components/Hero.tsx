@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import heroImage from "@assets/high res background_1758441068079.png";
+import heroImage from "@assets/high res background_1758439707941.png";
 
 interface HeroProps {
   className?: string;
@@ -14,9 +14,9 @@ export default function Hero({ className = "" }: HeroProps) {
   };
 
   return (
-    <section id="top" className={`relative min-h-[75vh] bg-black text-white ${className}`}>
+    <section id="top" className={`relative min-h-[75vh] bg-secondary text-secondary-foreground ${className}`}>
       <div 
-        className="absolute inset-0 bg-contain bg-center bg-no-repeat"
+        className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: `url(${heroImage})` }}
       />
       <div className="absolute inset-0 bg-gradient-to-b from-black/45 to-black/55" />
