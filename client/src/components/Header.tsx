@@ -93,7 +93,7 @@ export default function Header({ className = "" }: HeaderProps) {
         
         {isMenuOpen && (
           <div className="mt-4 flex flex-col gap-2 md:hidden">
-            <button onClick={() => scrollToSection('services')} className="text-left text-primary-foreground/95 hover:text-primary-foreground">Services</button>
+            <button onClick={() => scrollToSection('services')} className="text-left text-primary-foreground/95 hover:text-primary-foreground">About Us</button>
             <button onClick={() => scrollToSection('process')} className="text-left text-primary-foreground/95 hover:text-primary-foreground">Our process</button>
             <button onClick={() => scrollToSection('gallery')} className="text-left text-primary-foreground/95 hover:text-primary-foreground">Gallery</button>
             <button onClick={() => scrollToSection('reviews')} className="text-left text-primary-foreground/95 hover:text-primary-foreground">Reviews</button>
