@@ -99,12 +99,6 @@ export default function GallerySection({ className = "" }: GallerySectionProps) 
       ]
     },
     {
-      id: "roof-ground",
-      label: "Roof & Ground Lighting",
-      description: "Roofline lighting, ground stakes, and pathway illumination",
-      images: []
-    },
-    {
       id: "trees",
       label: "Trees",
       description: "Tree wrapping and tree lighting installations",
@@ -138,7 +132,7 @@ export default function GallerySection({ className = "" }: GallerySectionProps) 
         <h2 className="text-center text-3xl md:text-4xl font-serif font-bold text-foreground mb-8">Gallery</h2>
         
         <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full">
-          <TabsList className="grid w-full grid-cols-2 lg:grid-cols-4 mb-8">
+          <TabsList className="grid w-full grid-cols-3 mb-8">
             {CATEGORIES.map((category) => (
               <TabsTrigger 
                 key={category.id} 
