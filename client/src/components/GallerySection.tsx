@@ -46,7 +46,7 @@ const GalleryImageCard = ({
           src={image.src}
           alt={image.alt}
           loading="lazy"
-          className="w-full h-full object-cover rounded-lg"
+          className="w-full h-full object-contain rounded-lg"
           data-testid={`img-gallery-${categoryId}-${index}`}
         />
       </AspectRatio>
