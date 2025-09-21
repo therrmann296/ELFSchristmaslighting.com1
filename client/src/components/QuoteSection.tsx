@@ -203,7 +203,7 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
                       rows={8}
                       value={formData.ideas}
                       onChange={(e) => handleInputChange('ideas', e.target.value)}
-                      placeholder="Tell us about any specific ideas you have, or let us design the entire display for you! We can incorporate any preferences or create something completely custom.
+                      placeholder="Let us design the entire display for you or tell us about any specific ideas you have already. We would LOVE to incorporate any preferences you may have or create something completely custom.
 
 Reference gallery for inspiration:
 • Roof lighting - gutter lining, ridge lining, dormer lining and more
