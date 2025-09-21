@@ -219,14 +219,14 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
       <div className="container relative mx-auto px-6">
         <h2 
           ref={titleRef}
-          className={`text-center text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-foreground mb-12 transition-all duration-800 ease-out ${
+          className={`text-center text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-foreground mb-20 transition-all duration-800 ease-out ${
             titleVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-16'
           }`}
         >
           The E.L.F.
         </h2>
         
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-stretch">
           {/* Left Column - Red One Reference */}
           <div className="flex flex-col">
             <h3 className="text-center text-2xl md:text-3xl font-serif font-bold text-foreground mb-6">
@@ -247,7 +247,7 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
             <h3 className="text-center text-2xl md:text-3xl font-serif font-bold text-foreground mb-6">
               WE however are Santa's Premier Christmas Decoration arm in the North Pole
             </h3>
-            <div className="space-y-8 flex-grow flex flex-col justify-center">
+            <div className="space-y-8 flex-grow flex flex-col justify-start">
               {elfData.map((elf, index) => (
                 <ElfRow
                   key={elf.letter}
