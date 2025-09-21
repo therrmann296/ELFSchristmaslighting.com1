@@ -274,7 +274,7 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
                   onClick={scrollToQuote}
                   data-testid={`gallery-image-${index}`}
                 >
-                  <div className="relative overflow-hidden rounded-lg shadow-lg bg-white/10 backdrop-blur-sm border border-white/25">
+                  <div className="relative overflow-hidden rounded-lg shadow-lg bg-white/10 backdrop-blur-sm">
                     <img 
                       src={image.src} 
                       alt={image.alt}
