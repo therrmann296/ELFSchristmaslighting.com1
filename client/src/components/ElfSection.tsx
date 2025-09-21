@@ -142,7 +142,7 @@ const ElfRow = ({ letter, title, description, index }: {
     <div
       ref={rowRef}
       className={`flex items-center gap-6 transition-all duration-700 ease-out ${
-        isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-6'
+        isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'
       }`}
       style={{ transitionDelay: `${index * 0.2}s` }}
     >
@@ -158,6 +158,9 @@ const ElfRow = ({ letter, title, description, index }: {
 };
 
 export default function ElfSection({ className = "" }: ElfSectionProps) {
+  const [titleVisible, setTitleVisible] = useState(false);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+
   const elfData = [
     {
       letter: "E",
@@ -176,6 +179,24 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
     }
   ];
 
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setTitleVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.3 }
+    );
+
+    if (titleRef.current) {
+      observer.observe(titleRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section className={`relative overflow-hidden py-16 ${className}`}>
       <div 
@@ -193,7 +214,14 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
       />
       <SnowflakeAnimation />
       <div className="container relative mx-auto px-6">
-        <h2 className="text-center text-3xl md:text-4xl font-serif font-bold text-foreground mb-8">E.L.F. is the North Pole's Premier Christmas Decoration Agency</h2>
+        <h2 
+          ref={titleRef}
+          className={`text-center text-3xl md:text-4xl font-serif font-bold text-foreground mb-8 transition-all duration-800 ease-out ${
+            titleVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-16'
+          }`}
+        >
+          E.L.F. is the North Pole's Premier Christmas Decoration Agency
+        </h2>
         
         <div className="space-y-6">
           {elfData.map((elf, index) => (
