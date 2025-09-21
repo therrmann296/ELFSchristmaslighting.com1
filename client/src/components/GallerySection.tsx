@@ -8,6 +8,7 @@ import professionalDisplay from "@assets/generated_images/Professional_Christmas
 import bigHouse from "@assets/Galley/Houses/big house photo.png";
 import newHouse from "@assets/House2_1758492107668.jpg";
 import garlandExample from "@assets/Galley/Garland/garland example.png";
+import newGarland from "@assets/garland_1758492172617.jpeg";
 import treeWrap from "@assets/Galley/Trees/Tree wrap.jpeg";
 import trees1 from "@assets/Trees_1758492145047.png";
 import trees2 from "@assets/Trees2_1758492147133.jpeg";
@@ -88,6 +89,11 @@ export default function GallerySection({ className = "" }: GallerySectionProps) 
           src: garlandExample,
           alt: "Christmas garland installation example",
           title: "Garland Installation"
+        },
+        {
+          src: newGarland,
+          alt: "Professional garland and wreath display",
+          title: "Garland & Wreath Display"
         }
       ]
     },
