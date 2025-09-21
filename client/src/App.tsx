@@ -11,6 +11,7 @@ import ServicesSection from "@/components/ServicesSection";
 import GallerySection from "@/components/GallerySection";
 import ReviewsSection from "@/components/ReviewsSection";
 import QuoteSection from "@/components/QuoteSection";
+import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 
 function App() {
@@ -28,6 +29,7 @@ function App() {
             <ReviewsSection />
             <QuoteSection />
           </main>
+          <FAQSection />
           <Footer />
         </div>
         <Toaster />
