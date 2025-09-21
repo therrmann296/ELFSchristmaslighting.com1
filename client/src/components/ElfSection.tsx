@@ -6,18 +6,54 @@ interface ElfSectionProps {
 }
 
 const SnowflakeAnimation = () => {
+  // Generate random positions for more natural snowfall
+  const generateSnowflakes = (count: number, size: string, opacity: string) => {
+    return Array.from({ length: count }, (_, i) => ({
+      left: Math.random() * 100,
+      delay: Math.random() * 20,
+      duration: 8 + Math.random() * 12,
+      key: `${size}-${i}`
+    }));
+  };
+
+  const largeSnowflakes = generateSnowflakes(15, 'large', 'opacity-30');
+  const mediumSnowflakes = generateSnowflakes(20, 'medium', 'opacity-25');
+  const smallSnowflakes = generateSnowflakes(25, 'small', 'opacity-20');
+
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden">
+      <style>{`
+        @keyframes snowfall {
+          0% {
+            transform: translateY(-100px) translateX(0px) rotate(0deg);
+            opacity: 0;
+          }
+          10% {
+            opacity: 1;
+          }
+          90% {
+            opacity: 1;
+          }
+          100% {
+            transform: translateY(calc(100vh + 100px)) translateX(100px) rotate(360deg);
+            opacity: 0;
+          }
+        }
+        .snowflake {
+          animation: snowfall linear infinite;
+        }
+      `}</style>
+      
       {/* Large snowflakes */}
-      {[15, 27, 39, 51, 63, 75, 87, 99].map((left, i) => (
+      {largeSnowflakes.map((flake) => (
         <span
-          key={`large-${i}`}
-          className="absolute top-[-5%] text-4xl opacity-90 animate-bounce"
+          key={flake.key}
+          className={`absolute text-3xl ${largeSnowflakes[0].key.includes('large') ? 'opacity-30' : ''} snowflake text-white/40`}
           style={{
-            left: `${left}%`,
-            animationDuration: `${8 + 2 * i}s`,
-            animationDelay: `${i * 0.5}s`,
-            transform: 'translateY(-5vh)',
+            left: `${flake.left}%`,
+            animationDuration: `${flake.duration}s`,
+            animationDelay: `${flake.delay}s`,
+            top: '-100px'
           }}
         >
           ❄
@@ -25,15 +61,15 @@ const SnowflakeAnimation = () => {
       ))}
       
       {/* Medium snowflakes */}
-      {[25, 40, 55, 70, 85].map((left, i) => (
+      {mediumSnowflakes.map((flake) => (
         <span
-          key={`medium-${i}`}
-          className="absolute top-[-5%] text-2xl opacity-80 animate-pulse"
+          key={flake.key}
+          className="absolute text-xl opacity-25 snowflake text-white/30"
           style={{
-            left: `${left}%`,
-            animationDuration: `${6 + 1.5 * i}s`,
-            animationDelay: `${0.7 * i}s`,
-            transform: 'translateY(-5vh)',
+            left: `${flake.left}%`,
+            animationDuration: `${flake.duration}s`,
+            animationDelay: `${flake.delay}s`,
+            top: '-100px'
           }}
         >
           ❅
@@ -41,18 +77,34 @@ const SnowflakeAnimation = () => {
       ))}
       
       {/* Small snowflakes */}
-      {[10, 64, 91].map((left, i) => (
+      {smallSnowflakes.map((flake) => (
         <span
-          key={`small-${i}`}
-          className="absolute top-[-5%] text-lg opacity-70 animate-spin"
+          key={flake.key}
+          className="absolute text-lg opacity-20 snowflake text-white/20"
           style={{
-            left: `${left}%`,
-            animationDuration: `${4 + 3 * i}s`,
-            animationDelay: `${0.6 * i}s`,
-            transform: 'translateY(-5vh)',
+            left: `${flake.left}%`,
+            animationDuration: `${flake.duration}s`,
+            animationDelay: `${flake.delay}s`,
+            top: '-100px'
           }}
         >
           ✦
+        </span>
+      ))}
+
+      {/* Additional decorative snowflakes using different characters */}
+      {generateSnowflakes(10, 'star', 'opacity-15').map((flake) => (
+        <span
+          key={flake.key}
+          className="absolute text-sm opacity-15 snowflake text-white/15"
+          style={{
+            left: `${flake.left}%`,
+            animationDuration: `${flake.duration}s`,
+            animationDelay: `${flake.delay}s`,
+            top: '-100px'
+          }}
+        >
+          ✨
         </span>
       ))}
     </div>
