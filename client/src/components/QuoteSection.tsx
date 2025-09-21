@@ -29,6 +29,15 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
     e.preventDefault();
     setIsSubmitting(true);
     
+    // Validate all required fields
+    if (!formData.name || !formData.email || !formData.phone || !formData.address || 
+        !formData.contactMethod || !formData.budget || !formData.hearAbout || 
+        !formData.photo || !formData.ideas) {
+      alert('Please fill in all required fields.');
+      setIsSubmitting(false);
+      return;
+    }
+    
     //todo: remove mock functionality
     console.log('Quote form submitted:', formData);
     
@@ -116,7 +125,7 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
                   </div>
 
                   <div>
-                    <Label htmlFor="hearAbout">How did you hear about us?</Label>
+                    <Label htmlFor="hearAbout">How did you hear about us? *</Label>
                     <Select onValueChange={(value) => handleInputChange('hearAbout', value)}>
                       <SelectTrigger data-testid="select-hear-about">
                         <SelectValue placeholder="Select source" />
@@ -133,12 +142,13 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
                   </div>
 
                   <div>
-                    <Label htmlFor="photo">Upload a Photo of Your House</Label>
+                    <Label htmlFor="photo">Upload a Photo of Your House *</Label>
                     <Input
                       id="photo"
                       type="file"
                       accept="image/*"
                       onChange={handlePhotoUpload}
+                      required
                       data-testid="input-photo"
                     />
                   </div>
@@ -160,7 +170,7 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
                   </div>
 
                   <div>
-                    <Label htmlFor="contactMethod">Preferred Contact Method</Label>
+                    <Label htmlFor="contactMethod">Preferred Contact Method *</Label>
                     <Select onValueChange={(value) => handleInputChange('contactMethod', value)}>
                       <SelectTrigger data-testid="select-contact-method">
                         <SelectValue placeholder="How should we contact you?" />
@@ -174,7 +184,7 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
                   </div>
 
                   <div>
-                    <Label htmlFor="budget">Project Budget</Label>
+                    <Label htmlFor="budget">Project Budget *</Label>
                     <Select onValueChange={(value) => handleInputChange('budget', value)}>
                       <SelectTrigger data-testid="select-budget">
                         <SelectValue placeholder="Our packages start at $1000" />
@@ -189,13 +199,14 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
                   </div>
 
                   <div>
-                    <Label htmlFor="ideas">Ideas & Preferences (Optional)</Label>
+                    <Label htmlFor="ideas">Ideas & Preferences *</Label>
                     <Textarea
                       id="ideas"
                       rows={8}
                       value={formData.ideas}
                       onChange={(e) => handleInputChange('ideas', e.target.value)}
                       placeholder="Tell us about any specific ideas you have, or let us design the entire display for you! We can incorporate any preferences or create something completely custom."
+                      required
                       data-testid="textarea-ideas"
                     />
                   </div>
