@@ -5,7 +5,6 @@ import { useState, useEffect } from "react";
 
 // Gallery assets
 import professionalDisplay from "@assets/generated_images/Professional_Christmas_light_display_e982e1d1.png";
-import luxuryDisplay from "@assets/generated_images/Luxury_Christmas_light_display_116f4bb0.png";
 import bigHouse from "@assets/Galley/Houses/big house photo.png";
 import dallasHouse from "@assets/Galley/Houses/Dallas-Best-residentail-christmas-light-install-400x300.jpeg";
 import garlandExample from "@assets/Galley/Garland/garland example.png";
@@ -65,11 +64,6 @@ export default function GallerySection({ className = "" }: GallerySectionProps) 
           src: professionalDisplay,
           alt: "Professional Christmas light display on residential home",
           title: "Professional Display"
-        },
-        {
-          src: luxuryDisplay,
-          alt: "Luxury Christmas lighting installation",
-          title: "Luxury Installation"
         },
         {
           src: bigHouse,
