@@ -52,7 +52,7 @@ export default function Hero({ className = "" }: HeroProps) {
               className="bg-primary text-primary-foreground hover:bg-primary/90"
               data-testid="button-hero-quote"
             >
-              Get Your Free Quote Today →
+              Get Your Free Quote Today
             </Button>
             
             <div className="mt-6 rounded-xl bg-white/10 p-4 backdrop-blur-sm border border-white/25">
