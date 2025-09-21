@@ -22,7 +22,7 @@ export default function Hero({ className = "" }: HeroProps) {
       <div className="absolute inset-0 bg-gradient-to-b from-black/45 to-black/55" />
       
       <div className="container relative mx-auto px-6 py-18">
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-9 items-center min-h-[75vh]">
+        <div className="grid grid-cols-1 gap-9 items-center min-h-[75vh]">
           <div className="space-y-4 text-white">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold leading-tight">
               Seattle's Most Magical Christmas Light Displays, Made Effortless
@@ -63,18 +63,6 @@ export default function Hero({ className = "" }: HeroProps) {
                 <strong>– Jared L.</strong>
                 <span>★★★★★</span>
               </div>
-            </div>
-          </div>
-          
-          <div className="relative flex justify-center lg:justify-end">
-            <div className="relative">
-              <Button 
-                onClick={scrollToQuote}
-                className="absolute -bottom-2 right-[6%] bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg z-10"
-                data-testid="button-free-quote-sticker"
-              >
-                FREE QUOTE
-              </Button>
             </div>
           </div>
         </div>
