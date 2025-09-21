@@ -31,8 +31,7 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
     
     // Validate all required fields
     if (!formData.name || !formData.email || !formData.phone || !formData.address || 
-        !formData.contactMethod || !formData.budget || !formData.hearAbout || 
-        !formData.ideas) {
+        !formData.contactMethod || !formData.budget || !formData.hearAbout) {
       alert('Please fill in all required fields.');
       setIsSubmitting(false);
       return;
@@ -198,14 +197,13 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
                   </div>
 
                   <div>
-                    <Label htmlFor="ideas">Ideas & Preferences *</Label>
+                    <Label htmlFor="ideas">Ideas & Preferences (Optional)</Label>
                     <Textarea
                       id="ideas"
                       rows={8}
                       value={formData.ideas}
                       onChange={(e) => handleInputChange('ideas', e.target.value)}
                       placeholder="Tell us about any specific ideas you have, or let us design the entire display for you! We can incorporate any preferences or create something completely custom."
-                      required
                       data-testid="textarea-ideas"
                     />
                   </div>
