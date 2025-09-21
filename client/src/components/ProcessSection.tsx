@@ -47,7 +47,7 @@ export default function ProcessSection({ className = "" }: ProcessSectionProps) 
   return (
     <section id="process" className="py-16 bg-[#0b321a] text-[#e8ebe9]">
       <div className="container mx-auto px-6">
-        <h2 className="text-center text-3xl md:text-4xl font-serif font-bold text-foreground mb-8">
+        <h2 className="text-center text-3xl md:text-4xl font-serif font-bold mb-8 text-[#ffffff]">
           Your Hassle-Free Holiday in 4 Simple Steps
         </h2>
         
