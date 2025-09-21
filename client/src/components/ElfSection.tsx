@@ -141,21 +141,22 @@ const ElfRow = ({ letter, title, description, index }: {
     return () => observer.disconnect();
   }, []);
 
+  // Get the rest of the word after the first letter
+  const restOfWord = title.slice(1);
+
   return (
     <div
       ref={rowRef}
-      className={`flex items-center gap-6 transition-all duration-700 ease-out ${
+      className={`transition-all duration-700 ease-out ${
         isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'
       }`}
       style={{ transitionDelay: `${index * 0.2}s` }}
     >
-      <div className="flex h-24 w-24 items-center justify-center text-6xl font-bold text-primary">
-        {letter}
+      <div className="flex items-baseline gap-1 mb-3">
+        <span className="text-6xl font-bold text-primary">{letter}</span>
+        <span className="text-3xl font-bold text-foreground">{restOfWord}</span>
       </div>
-      <div>
-        <h3 className="text-2xl font-bold text-foreground">{title}</h3>
-        <p className="text-muted-foreground">{description}</p>
-      </div>
+      <p className="text-muted-foreground text-lg pl-2">{description}</p>
     </div>
   );
 };
