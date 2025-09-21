@@ -67,9 +67,7 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
           <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-2 text-left">
             Get Your Free Quote
           </h2>
-          <p className="text-muted-foreground">
-            We hate filling out forms too but this form will help us create the best display options for you
-          </p>
+          <p className="text-muted-foreground text-left">We hate filling out forms too but this is the best way for us to help create your most memorable Christmas</p>
         </div>
         
         <Card className="shadow-xl">
