@@ -68,14 +68,13 @@ export default function Hero({ className = "" }: HeroProps) {
           </div>
           
           <div className="relative flex justify-center lg:justify-end">
-            <div className="relative max-w-lg w-full">
+            <div className="relative max-w-md w-full">
               <img 
                 src={houseImage} 
                 alt="Beautiful Christmas light display on house by ELF Christmas Lighting"
-                className="w-full h-auto opacity-90 mix-blend-soft-light"
+                className="w-full h-auto rounded-lg shadow-lg"
                 data-testid="img-hero-house"
               />
-              <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-black/20 pointer-events-none"></div>
             </div>
           </div>
         </div>
