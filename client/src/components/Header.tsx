@@ -39,9 +39,7 @@ export default function Header({ className = "" }: HeaderProps) {
               onClick={() => scrollToSection('services')}
               className="text-primary-foreground/95 hover:text-primary-foreground hover:underline"
               data-testid="link-services"
-            >
-              Services
-            </button>
+            >About Us</button>
             <button 
               onClick={() => scrollToSection('process')}
               className="text-primary-foreground/95 hover:text-primary-foreground hover:underline"
