@@ -215,11 +215,6 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
       title: "Premium Residential Display"
     },
     {
-      src: dallasResidentialPhoto,
-      alt: "Beautiful residential Christmas light installation",
-      title: "Professional Installation"
-    },
-    {
       src: treeWrapPhoto,
       alt: "Expert tree wrapping with Christmas lights",
       title: "Tree Wrapping Service"
