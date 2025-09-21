@@ -23,8 +23,8 @@ function App() {
             <Hero />
             <ElfSection />
             <ProcessSection />
-            <ServicesSection />
             <GallerySection />
+            <ServicesSection />
             <ReviewsSection />
             <QuoteSection />
           </main>
