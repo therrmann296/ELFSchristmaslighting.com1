@@ -14,7 +14,7 @@ export default function Hero({ className = "" }: HeroProps) {
   };
 
   return (
-    <section id="top" className={`relative min-h-[75vh] bg-secondary text-secondary-foreground ${className}`}>
+    <section id="top" className={`relative min-h-[75vh] bg-black text-white ${className}`}>
       <div 
         className="absolute inset-0 bg-contain bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${heroImage})` }}
