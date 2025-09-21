@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import heroImage from "@assets/high res background_1758439707941.png";
+import heroImage from "@assets/high res background no watermark_1758440866528.png";
 
 interface HeroProps {
   className?: string;
