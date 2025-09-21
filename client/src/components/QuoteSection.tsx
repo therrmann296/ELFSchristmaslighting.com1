@@ -32,7 +32,7 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
     // Validate all required fields
     if (!formData.name || !formData.email || !formData.phone || !formData.address || 
         !formData.contactMethod || !formData.budget || !formData.hearAbout || 
-        !formData.photo || !formData.ideas) {
+        !formData.ideas) {
       alert('Please fill in all required fields.');
       setIsSubmitting(false);
       return;
@@ -142,13 +142,12 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
                   </div>
 
                   <div>
-                    <Label htmlFor="photo">Upload a Photo of Your House *</Label>
+                    <Label htmlFor="photo">Upload a Photo of Your House (optional)</Label>
                     <Input
                       id="photo"
                       type="file"
                       accept="image/*"
                       onChange={handlePhotoUpload}
-                      required
                       data-testid="input-photo"
                     />
                   </div>
