@@ -1,0 +1,51 @@
+import { Card, CardContent } from "@/components/ui/card";
+
+interface ReviewsSectionProps {
+  className?: string;
+}
+
+const ReviewCard = ({ stars, review, author }: { 
+  stars: string; 
+  review: string; 
+  author: string; 
+}) => (
+  <Card className="bg-white/10 border-white/30 text-secondary-foreground backdrop-blur-sm">
+    <CardContent className="p-6">
+      <div className="mb-3 text-accent">{stars}</div>
+      <p className="italic mb-4 text-sm leading-relaxed">"{review}"</p>
+      <p className="font-semibold">{author}</p>
+    </CardContent>
+  </Card>
+);
+
+export default function ReviewsSection({ className = "" }: ReviewsSectionProps) {
+  const reviews = [
+    {
+      stars: "★★★★★",
+      review: "Absolutely incredible service! They transformed our home into a winter wonderland. The lights are perfectly placed and the quality is outstanding.",
+      author: "Jennifer W. • Bellevue"
+    },
+    {
+      stars: "★★★★★", 
+      review: "Professional, punctual, and pristine results. They even came back to adjust one section at no charge. Will definitely book again next year.",
+      author: "Michael T. • Kirkland"
+    }
+  ];
+
+  return (
+    <section id="reviews" className={`py-10 bg-secondary text-secondary-foreground ${className}`}>
+      <div className="container mx-auto px-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {reviews.map((review, index) => (
+            <ReviewCard
+              key={index}
+              stars={review.stars}
+              review={review.review}
+              author={review.author}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
