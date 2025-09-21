@@ -232,7 +232,7 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
             <p className="text-center text-lg font-medium text-foreground">
               You may have seen our sister organization on the popular movie Red One
             </p>
-            <div className="relative max-w-md mx-auto">
+            <div className="relative w-full">
               <img 
                 src={redOneImage} 
                 alt="ELF organization featured in the Red One movie"
