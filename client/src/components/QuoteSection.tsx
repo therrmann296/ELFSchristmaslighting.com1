@@ -230,7 +230,7 @@ Reference gallery for inspiration:
                 className="w-full bg-red-600 hover:bg-red-700 text-white font-medium py-3"
                 data-testid="button-submit-quote"
               >
-                {isSubmitting ? 'Submitting...' : 'Get My Free Custom Quote & Mockup'}
+                {isSubmitting ? 'Submitting...' : 'Submit'}
               </Button>
             </form>
           </CardContent>
