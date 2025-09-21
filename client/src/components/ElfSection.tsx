@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import goldSnowflakesImage from "@assets/background - gold and snowflakes_1758440228580.png";
+import redOneImage from "@assets/Red One pic_1758489600305.jpg";
 
 interface ElfSectionProps {
   className?: string;
@@ -222,20 +223,41 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
             titleVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-16'
           }`}
         >
-          E.L.F. is the North Pole's Premier Christmas Decoration Agency
+          The E.L.F.
         </h2>
         
-        <div className="max-w-4xl mx-auto">
-          <div className="space-y-8">
-            {elfData.map((elf, index) => (
-              <ElfRow
-                key={elf.letter}
-                letter={elf.letter}
-                title={elf.title}
-                description={elf.description}
-                index={index}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+          {/* Left Column - Red One Reference */}
+          <div className="space-y-6">
+            <p className="text-center text-lg font-medium text-foreground">
+              You may have seen our sister organization on the popular movie Red One
+            </p>
+            <div className="relative max-w-md mx-auto">
+              <img 
+                src={redOneImage} 
+                alt="ELF organization featured in the Red One movie"
+                className="w-full h-auto rounded-lg shadow-lg"
+                data-testid="img-red-one"
               />
-            ))}
+            </div>
+          </div>
+          
+          {/* Right Column - ELF Animation */}
+          <div className="space-y-8">
+            <h3 className="text-center text-2xl md:text-3xl font-serif font-bold text-foreground">
+              WE however are Santa's Premier Christmas Decoration arm in the North Pole
+            </h3>
+            <div className="space-y-8">
+              {elfData.map((elf, index) => (
+                <ElfRow
+                  key={elf.letter}
+                  letter={elf.letter}
+                  title={elf.title}
+                  description={elf.description}
+                  index={index}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>
