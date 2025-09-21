@@ -152,9 +152,9 @@ const ElfRow = ({ letter, title, description, index }: {
       }`}
       style={{ transitionDelay: `${index * 0.2}s` }}
     >
-      <div className="flex items-baseline gap-1 mb-3">
-        <span className="text-6xl font-bold text-primary">{letter}</span>
-        <span className="text-3xl font-bold text-foreground">{restOfWord}</span>
+      <div className="flex items-end gap-0 mb-3">
+        <span className="text-6xl font-bold text-primary leading-none">{letter}</span>
+        <span className="text-3xl font-bold text-foreground leading-none pb-1">{restOfWord}</span>
       </div>
       <p className="text-muted-foreground text-lg pl-2">{description}</p>
     </div>
