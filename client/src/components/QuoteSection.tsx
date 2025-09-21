@@ -209,7 +209,8 @@ Reference gallery for inspiration:
 • Roof lighting - gutter lining, ridge lining, dormer lining and more
 • Ground stake lighting - great for highlighting a walkway
 • Garland - great for columns and over walkways
-• Wreaths/ribbons - great for doors, windows, peaks"
+• Wreaths/ribbons - great for doors, windows, peaks
+• Tree wrapping"
                       data-testid="textarea-ideas"
                     />
                   </div>
