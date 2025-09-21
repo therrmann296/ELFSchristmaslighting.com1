@@ -1,8 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import goldSnowflakesImage from "@assets/background - gold and snowflakes_1758440228580.png";
-import bigHousePhoto from "@assets/big house photo_1758441190990.png";
-import dallasResidentialPhoto from "@assets/Dallas-Best-residentail-christmas-light-install-400x300_1758441188733.jpeg";
-import treeWrapPhoto from "@assets/Tree wrap_1758441194133.jpeg";
 
 interface ElfSectionProps {
   className?: string;
@@ -201,25 +198,6 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
     return () => observer.disconnect();
   }, []);
 
-  const scrollToQuote = () => {
-    const element = document.getElementById('quote');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const galleryImages = [
-    {
-      src: bigHousePhoto,
-      alt: "Luxury home with professional Christmas lighting display",
-      title: "Premium Residential Display"
-    },
-    {
-      src: treeWrapPhoto,
-      alt: "Expert tree wrapping with Christmas lights",
-      title: "Tree Wrapping Service"
-    }
-  ];
 
   return (
     <section className={`relative overflow-hidden py-24 lg:py-32 ${className}`}>
@@ -247,8 +225,7 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
           E.L.F. is the North Pole's Premier Christmas Decoration Agency
         </h2>
         
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-          {/* Left Column - ELF Content */}
+        <div className="max-w-4xl mx-auto">
           <div className="space-y-8">
             {elfData.map((elf, index) => (
               <ElfRow
@@ -259,37 +236,6 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
                 index={index}
               />
             ))}
-          </div>
-          
-          {/* Right Column - Image Gallery */}
-          <div className="space-y-6">
-            <h3 className="text-2xl font-serif font-bold text-foreground text-center mb-6">
-              Our Professional Work
-            </h3>
-            <div className="grid grid-cols-2 gap-4">
-              {galleryImages.map((image, index) => (
-                <div 
-                  key={index}
-                  className="group cursor-pointer transition-all duration-300 hover:scale-105"
-                  onClick={scrollToQuote}
-                  data-testid={`gallery-image-${index}`}
-                >
-                  <div className="relative overflow-hidden bg-white/10 backdrop-blur-sm">
-                    <img 
-                      src={image.src} 
-                      alt={image.alt}
-                      className="w-full aspect-square object-contain transition-transform duration-300 group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <div className="absolute bottom-4 left-4 right-4">
-                        <p className="text-white font-medium text-sm">{image.title}</p>
-                        <p className="text-white/80 text-xs mt-1">Click for Free Quote</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </div>
