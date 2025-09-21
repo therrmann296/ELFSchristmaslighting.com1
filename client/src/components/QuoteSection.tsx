@@ -218,7 +218,7 @@ Reference gallery for inspiration:
 
               <div className="bg-muted/50 p-4 rounded-lg">
                 <p className="text-sm text-muted-foreground">
-                  <strong className="text-foreground">What happens next?</strong> We'll provide a mockup for your house and can incorporate any ideas/preferences you may have, or we can design the entire display for you.
+                  <strong className="text-foreground">What happens next?</strong> You will receive a confirmation message shortly after completion of this form and we will get to work on your design. We can usually have this done within 1-3 hours but we guarantee we will have your proposal for you within 24 hours.
                 </p>
               </div>
               
