@@ -226,13 +226,13 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
           The E.L.F.
         </h2>
         
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
           {/* Left Column - Red One Reference */}
-          <div className="space-y-6">
-            <p className="text-center text-lg font-medium text-foreground">
+          <div className="flex flex-col">
+            <h3 className="text-center text-2xl md:text-3xl font-serif font-bold text-foreground mb-6">
               You may have seen our sister organization on the popular movie Red One
-            </p>
-            <div className="relative w-full">
+            </h3>
+            <div className="relative w-full flex-grow flex items-center">
               <img 
                 src={redOneImage} 
                 alt="ELF organization featured in the Red One movie"
@@ -243,11 +243,11 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
           </div>
           
           {/* Right Column - ELF Animation */}
-          <div className="space-y-8">
-            <h3 className="text-center text-2xl md:text-3xl font-serif font-bold text-foreground">
+          <div className="flex flex-col">
+            <h3 className="text-center text-2xl md:text-3xl font-serif font-bold text-foreground mb-6">
               WE however are Santa's Premier Christmas Decoration arm in the North Pole
             </h3>
-            <div className="space-y-8">
+            <div className="space-y-8 flex-grow flex flex-col justify-center">
               {elfData.map((elf, index) => (
                 <ElfRow
                   key={elf.letter}
