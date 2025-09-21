@@ -290,16 +290,6 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
                 </div>
               ))}
             </div>
-            
-            <div className="text-center mt-8">
-              <button
-                onClick={scrollToQuote}
-                className="bg-primary text-primary-foreground hover:bg-primary/90 px-6 py-3 rounded-lg font-medium transition-colors duration-300"
-                data-testid="button-gallery-quote"
-              >
-                Get Your Free Quote Today
-              </button>
-            </div>
           </div>
         </div>
       </div>
