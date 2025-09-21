@@ -16,7 +16,7 @@ export default function Hero({ className = "" }: HeroProps) {
   return (
     <section id="top" className={`relative min-h-[75vh] bg-secondary text-secondary-foreground ${className}`}>
       <div 
-        className="absolute inset-0 bg-cover bg-center"
+        className="absolute inset-0 bg-contain bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${heroImage})` }}
       />
       <div className="absolute inset-0 bg-gradient-to-b from-black/45 to-black/55" />
