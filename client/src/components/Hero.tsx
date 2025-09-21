@@ -68,7 +68,7 @@ export default function Hero({ className = "" }: HeroProps) {
           </div>
           
           <div className="relative flex justify-center lg:justify-end">
-            <div className="relative max-w-lg w-full">
+            <div className="relative max-w-xl w-full">
               <div className="relative bg-white p-2 rounded-xl shadow-2xl transform hover:scale-105 transition-transform duration-300">
                 <img 
                   src={houseImage} 
