@@ -1,14 +1,83 @@
 import type { Express } from "express";
 import express from "express";
 import { createServer, type Server } from "http";
+import session from "express-session";
+import rateLimit from "express-rate-limit";
+import ConnectPgSimple from "connect-pg-simple";
 import { storage } from "./storage";
-import { insertQuoteRequestSchema, type InsertQuoteRequest } from "@shared/schema";
+import { insertQuoteRequestSchema, insertUserSchema, type InsertQuoteRequest } from "@shared/schema";
 import { z } from "zod";
 import multer from "multer";
 import path from "path";
 import fs from "fs/promises";
+import bcrypt from "bcryptjs";
+
+const PgSession = ConnectPgSimple(session);
+
+// Extend Express session
+declare module 'express-session' {
+  interface SessionData {
+    userId?: string;
+    isAdmin?: boolean;
+  }
+}
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Configure session middleware with enhanced security
+  let sessionSecret = process.env.SESSION_SECRET;
+  if (!sessionSecret) {
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('SESSION_SECRET environment variable is required in production');
+    }
+    console.warn('WARNING: Using default session secret in development. Set SESSION_SECRET env var.');
+    sessionSecret = 'dev-session-secret-' + Math.random().toString(36);
+  }
+
+  // Use production-ready session store in production
+  let sessionStore: any = undefined;
+  if (process.env.NODE_ENV === 'production') {
+    if (!process.env.DATABASE_URL) {
+      throw new Error('DATABASE_URL is required in production for secure session storage');
+    }
+    sessionStore = new PgSession({
+      conString: process.env.DATABASE_URL,
+      tableName: 'session',
+      createTableIfMissing: true,
+      ttl: 24 * 60 * 60 // 24 hours TTL
+    });
+  }
+  // Use MemoryStore only in development
+  
+  app.use(session({
+    store: sessionStore,
+    secret: sessionSecret,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      secure: process.env.NODE_ENV === 'production',
+      httpOnly: true,
+      sameSite: 'strict', // Enhanced CSRF protection
+      maxAge: 24 * 60 * 60 * 1000 // 24 hours
+    }
+  }));
+
+  // Rate limiting for authentication endpoints
+  const authRateLimit = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    max: 5, // 5 attempts per window
+    message: { success: false, message: 'Too many login attempts, please try again later' },
+    standardHeaders: true,
+    legacyHeaders: false,
+  });
+
+  // Middleware to check if user is authenticated admin
+  const requireAuth = (req: any, res: any, next: any) => {
+    if (req.session?.isAdmin) {
+      next();
+    } else {
+      res.status(401).json({ success: false, message: 'Unauthorized' });
+    }
+  };
   // Set up multer for file uploads with security restrictions
   const upload = multer({ 
     dest: 'uploads/',
@@ -85,8 +154,208 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Quote requests are securely stored in database
-  // Admin access requires separate authenticated interface
+  // Enhanced login validation schema
+  const loginSchema = insertUserSchema.extend({
+    username: z.string().min(1, 'Username is required').max(50),
+    password: z.string().min(1, 'Password is required')
+  });
+
+  // Enhanced setup validation schema  
+  const setupSchema = insertUserSchema.extend({
+    username: z.string().min(3, 'Username must be at least 3 characters').max(50),
+    password: z.string().min(8, 'Password must be at least 8 characters')
+      .regex(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/, 'Password must contain uppercase, lowercase, and number')
+  });
+
+  // Admin Authentication Routes
+  app.post('/api/admin/login', authRateLimit, async (req, res) => {
+    try {
+      // Validate input with Zod
+      const validatedData = loginSchema.parse(req.body);
+      const { username, password } = validatedData;
+
+      const user = await storage.getUserByUsername(username);
+      if (!user) {
+        return res.status(401).json({ success: false, message: 'Invalid credentials' });
+      }
+
+      const isValid = await bcrypt.compare(password, user.password);
+      if (!isValid) {
+        return res.status(401).json({ success: false, message: 'Invalid credentials' });
+      }
+
+      // Regenerate session to prevent fixation attacks
+      req.session.regenerate((err) => {
+        if (err) {
+          console.error('Session regeneration failed:', err);
+          return res.status(500).json({ success: false, message: 'Login failed' });
+        }
+        
+        req.session.userId = user.id;
+        req.session.isAdmin = true;
+        
+        res.json({ success: true, message: 'Login successful' });
+      });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ 
+          success: false, 
+          message: 'Invalid input data',
+          errors: error.errors 
+        });
+      }
+      console.error('Login error:', error);
+      res.status(500).json({ success: false, message: 'Internal server error' });
+    }
+  });
+
+  app.post('/api/admin/logout', (req, res) => {
+    req.session.destroy((err) => {
+      if (err) {
+        return res.status(500).json({ success: false, message: 'Could not logout' });
+      }
+      res.json({ success: true, message: 'Logout successful' });
+    });
+  });
+
+  app.get('/api/admin/check', (req, res) => {
+    res.json({ 
+      success: true, 
+      isAuthenticated: !!req.session?.isAdmin 
+    });
+  });
+
+  // Admin Quote Management Routes
+  app.get('/api/admin/quotes', requireAuth, async (req, res) => {
+    try {
+      const quotes = await storage.getQuoteRequests();
+      res.json({ success: true, data: quotes });
+    } catch (error) {
+      console.error('Error fetching quotes:', error);
+      res.status(500).json({ success: false, message: 'Internal server error' });
+    }
+  });
+
+  app.patch('/api/admin/quotes/:id/status', requireAuth, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { status, contacted, completed, notes } = req.body;
+      
+      // Validate input with Zod
+      const updateSchema = z.object({
+        status: z.enum(['new', 'contacted', 'scheduled', 'completed', 'cancelled']).optional(),
+        contacted: z.boolean().optional(),
+        completed: z.boolean().optional(),
+        notes: z.string().optional()
+      });
+      
+      const validatedUpdates = updateSchema.parse({ status, contacted, completed, notes });
+
+      const updated = await storage.updateQuoteStatus(id, validatedUpdates);
+      if (!updated) {
+        return res.status(404).json({ success: false, message: 'Quote not found' });
+      }
+
+      res.json({ success: true, data: updated });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ success: false, message: 'Invalid input data' });
+      }
+      console.error('Error updating quote status:', error);
+      res.status(500).json({ success: false, message: 'Internal server error' });
+    }
+  });
+
+  app.get('/api/admin/quotes/export', requireAuth, async (req, res) => {
+    try {
+      const quotes = await storage.getQuoteRequests();
+      
+      // Helper function to escape CSV values
+      const escapeCsv = (value: string | null | undefined): string => {
+        if (value === null || value === undefined) return '';
+        const str = String(value);
+        // Escape quotes by doubling them and wrap in quotes if contains comma, quote, or newline
+        if (str.includes('"') || str.includes(',') || str.includes('\n') || str.includes('\r')) {
+          return '"' + str.replace(/"/g, '""') + '"';
+        }
+        return str;
+      };
+      
+      // Convert to CSV format with proper escaping
+      const headers = ['ID', 'Name', 'Email', 'Phone', 'Address', 'Contact Method', 'Budget', 'How Heard', 'Ideas', 'Status', 'Contacted', 'Completed', 'Notes', 'Created At'];
+      const csvContent = [
+        headers.join(','),
+        ...quotes.map(quote => [
+          escapeCsv(quote.id),
+          escapeCsv(quote.name),
+          escapeCsv(quote.email),
+          escapeCsv(quote.phone),
+          escapeCsv(quote.address),
+          escapeCsv(quote.contactMethod),
+          escapeCsv(quote.budget),
+          escapeCsv(quote.hearAbout),
+          escapeCsv(quote.ideas),
+          escapeCsv(quote.status || 'new'),
+          escapeCsv(String(quote.contacted || false)),
+          escapeCsv(String(quote.completed || false)),
+          escapeCsv(quote.notes),
+          escapeCsv(quote.createdAt.toISOString())
+        ].join(','))
+      ].join('\n');
+
+      res.setHeader('Content-Type', 'text/csv');
+      res.setHeader('Content-Disposition', 'attachment; filename="quote-requests.csv"');
+      res.send(csvContent);
+    } catch (error) {
+      console.error('Error exporting quotes:', error);
+      res.status(500).json({ success: false, message: 'Internal server error' });
+    }
+  });
+
+  // Admin Setup Route (for initial admin user creation only)
+  app.post('/api/admin/setup', authRateLimit, async (req, res) => {
+    try {
+      // Check if any admin users already exist
+      const existingAdmins = await storage.getAllUsers();
+      if (existingAdmins.length > 0) {
+        return res.status(403).json({ 
+          success: false, 
+          message: 'Admin setup is only available for initial configuration' 
+        });
+      }
+      
+      // Validate input with enhanced Zod schema
+      const validatedData = setupSchema.parse(req.body);
+      const { username, password } = validatedData;
+
+      const hashedPassword = await bcrypt.hash(password, 12); // Increased salt rounds
+      
+      const user = await storage.createUser({ username, password: hashedPassword });
+      
+      // Auto-login after setup
+      req.session.regenerate((err) => {
+        if (err) {
+          console.error('Session regeneration failed:', err);
+          return res.json({ success: true, message: 'Admin user created successfully' });
+        }
+        
+        req.session.userId = user.id;
+        req.session.isAdmin = true;
+        
+        res.json({ success: true, message: 'Admin user created and logged in successfully' });
+      });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ 
+          success: false, 
+          message: 'Invalid input data',
+          errors: error.errors 
+        });
+      }
+      console.error('Setup error:', error);
+      res.status(500).json({ success: false, message: 'Internal server error' });
+    }
+  });
 
   // Serve uploaded files
   app.use('/uploads', express.static('uploads'));

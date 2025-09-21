@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, timestamp, decimal } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, timestamp, decimal, boolean } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -20,6 +20,10 @@ export const quoteRequests = pgTable("quote_requests", {
   hearAbout: text("hear_about").notNull(),
   ideas: text("ideas"),
   photoUrl: text("photo_url"),
+  status: text("status").notNull().default("new"),
+  contacted: boolean("contacted").notNull().default(false),
+  completed: boolean("completed").notNull().default(false),
+  notes: text("notes"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
@@ -61,3 +65,4 @@ export type QuoteRequest = typeof quoteRequests.$inferSelect;
 export const CONTACT_METHODS = ["phone", "email", "text"] as const;
 export const BUDGET_RANGES = ["1000-2000", "2000-3000", "3000-5000", "5000+"] as const;
 export const HEAR_ABOUT_OPTIONS = ["rock-flyer", "yard-sign", "referral", "google", "facebook", "other"] as const;
+export const QUOTE_STATUSES = ["new", "contacted", "scheduled", "completed", "cancelled"] as const;
