@@ -45,7 +45,7 @@ export default function ProcessSection({ className = "" }: ProcessSectionProps) 
   ];
 
   return (
-    <section id="process" className={`py-16 bg-background ${className}`}>
+    <section id="process" className={`py-16 bg-green-800 ${className}`}>
       <div className="container mx-auto px-6">
         <h2 className="text-center text-3xl md:text-4xl font-serif font-bold text-foreground mb-8">
           Your Hassle-Free Holiday in 4 Simple Steps
