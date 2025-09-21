@@ -270,20 +270,27 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
             <h3 className="text-2xl font-serif font-bold text-foreground text-center mb-6">
               Our Professional Work
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6">
+            <div className="relative space-y-8">
               {galleryImages.map((image, index) => (
                 <div 
                   key={index}
-                  className="group cursor-pointer transition-all duration-300 hover:scale-105"
+                  className={`group cursor-pointer transition-all duration-300 hover:scale-105 ${
+                    index % 2 === 0 ? 'ml-0 mr-8' : 'ml-8 mr-0'
+                  }`}
                   onClick={scrollToQuote}
                   data-testid={`gallery-image-${index}`}
+                  style={{
+                    transform: `translateY(${index * 20}px)`
+                  }}
                 >
                   <div className="relative overflow-hidden rounded-lg shadow-lg bg-white/10 backdrop-blur-sm border border-white/25">
-                    <img 
-                      src={image.src} 
-                      alt={image.alt}
-                      className="w-full h-48 sm:h-56 object-cover transition-transform duration-300 group-hover:scale-110"
-                    />
+                    <div className="aspect-square w-full">
+                      <img 
+                        src={image.src} 
+                        alt={image.alt}
+                        className="w-full h-full object-contain bg-white/5 transition-transform duration-300 group-hover:scale-110"
+                      />
+                    </div>
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                       <div className="absolute bottom-4 left-4 right-4">
                         <p className="text-white font-medium text-sm">{image.title}</p>
