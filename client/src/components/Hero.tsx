@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import heroImage from "@assets/high res background_1758439707941.png";
+import heroImage from "@assets/generated_images/Elves_decorating_snowy_roof_2b35441b.png";
 import houseImage from "@assets/image_1758489061671.png";
 
 interface HeroProps {
