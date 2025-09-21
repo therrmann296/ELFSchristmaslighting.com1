@@ -4,7 +4,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Checkbox } from "@/components/ui/checkbox";
 import { useState } from "react";
 
 interface QuoteSectionProps {
@@ -20,7 +19,6 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
     contactMethod: "",
     budget: "",
     hearAbout: "",
-    services: [] as string[],
     photo: null as File | null,
     ideas: ""
   });
@@ -46,7 +44,6 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
       contactMethod: "",
       budget: "",
       hearAbout: "",
-      services: [],
       photo: null,
       ideas: ""
     });
@@ -56,15 +53,6 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
 
   const handleInputChange = (field: string, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
-  };
-
-  const handleServiceToggle = (service: string, checked: boolean) => {
-    setFormData(prev => ({
-      ...prev,
-      services: checked 
-        ? [...prev.services, service]
-        : prev.services.filter(s => s !== service)
-    }));
   };
 
   const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -143,36 +131,6 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
                         <SelectItem value="other">Other</SelectItem>
                       </SelectContent>
                     </Select>
-                  </div>
-
-                  <div>
-                    <Label className="text-base font-medium">Services Interested In</Label>
-                    <p className="text-sm text-muted-foreground mb-3">
-                      We specialize in trees, rooflines, wreaths, and garland
-                    </p>
-                    <div className="grid grid-cols-2 gap-3">
-                      {[
-                        { id: 'trees', label: 'Trees' },
-                        { id: 'rooflines', label: 'Rooflines' },
-                        { id: 'wreaths', label: 'Wreaths' },
-                        { id: 'garland', label: 'Garland' }
-                      ].map((service) => (
-                        <div key={service.id} className="flex items-center space-x-2">
-                          <Checkbox
-                            id={service.id}
-                            checked={formData.services.includes(service.id)}
-                            onCheckedChange={(checked) => handleServiceToggle(service.id, !!checked)}
-                            data-testid={`checkbox-${service.id}`}
-                          />
-                          <Label
-                            htmlFor={service.id}
-                            className="text-sm font-normal cursor-pointer"
-                          >
-                            {service.label}
-                          </Label>
-                        </div>
-                      ))}
-                    </div>
                   </div>
 
                   <div>
