@@ -74,6 +74,10 @@ export default function Hero({ className = "" }: HeroProps) {
                   src={houseImage} 
                   alt="Beautiful Christmas light display on house by ELF Christmas Lighting"
                   className="w-full h-auto rounded-lg"
+                  loading="eager"
+                  decoding="async"
+                  width="800"
+                  height="600"
                   data-testid="img-hero-house"
                 />
               </div>

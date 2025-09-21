@@ -247,6 +247,8 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
                 src={redOneImage} 
                 alt="ELF organization featured in the Red One movie"
                 className="w-full h-auto rounded-lg shadow-lg"
+                loading="lazy"
+                decoding="async"
                 data-testid="img-red-one"
               />
             </div>

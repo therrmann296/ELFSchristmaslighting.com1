@@ -85,19 +85,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Get all quote requests (for admin use)
-  app.get('/api/quote-requests', async (req, res) => {
-    try {
-      const requests = await storage.getQuoteRequests();
-      res.json({ success: true, data: requests });
-    } catch (error) {
-      console.error('Error fetching quote requests:', error);
-      res.status(500).json({ 
-        success: false, 
-        message: 'Internal server error' 
-      });
-    }
-  });
+  // Quote requests are securely stored in database
+  // Admin access requires separate authenticated interface
 
   // Serve uploaded files
   app.use('/uploads', express.static('uploads'));
