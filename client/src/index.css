@@ -16,19 +16,19 @@
 
   --background: 0 0% 97%;
 
-  --foreground: 0 0% 13%;
+  --foreground: 140 30% 18%;
 
   --border: 45 25% 85%;
 
   --card: 0 0% 100%;
 
-  --card-foreground: 0 0% 13%;
+  --card-foreground: 140 30% 18%;
 
   --card-border: 45 25% 88%;
 
   --sidebar: 210 10% 94%;
 
-  --sidebar-foreground: 210 15% 15%;
+  --sidebar-foreground: 140 30% 18%;
 
   --sidebar-border: 210 10% 86%;
 
@@ -38,7 +38,7 @@
 
   --sidebar-accent: 45 40% 92%;
 
-  --sidebar-accent-foreground: 0 0% 13%;
+  --sidebar-accent-foreground: 140 30% 18%;
 
   --sidebar-ring: 356 75% 48%;
 
@@ -58,11 +58,11 @@
 
   --muted: 45 40% 92%;
 
-  --muted-foreground: 0 0% 13%;
+  --muted-foreground: 140 25% 25%;
 
   --accent: 45 40% 92%;
 
-  --accent-foreground: 0 0% 13%;
+  --accent-foreground: 140 30% 18%;
 
   --destructive: 356 75% 48%;
 
