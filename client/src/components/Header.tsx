@@ -19,22 +19,22 @@ export default function Header({ className = "" }: HeaderProps) {
 
   return (
     <header className={`sticky top-0 z-50 bg-primary text-primary-foreground shadow-lg ${className}`}>
-      <div className="container mx-auto px-6 py-3">
+      <div className="container mx-auto px-6 py-2">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex h-16 w-16 items-center justify-center">
-              <img src={elfIcon} alt="E.L.F. Christmas Lighting logo" className="h-12 w-12 object-contain" />
+            <div className="flex h-12 w-12 items-center justify-center">
+              <img src={elfIcon} alt="E.L.F. Christmas Lighting logo" className="h-10 w-10 object-contain" />
             </div>
             <button 
               onClick={() => scrollToSection('top')}
-              className="text-xl font-bold text-primary-foreground hover:opacity-90"
+              className="text-lg font-bold text-primary-foreground hover:opacity-90"
               data-testid="link-brand"
             >
               E.L.F. Christmas Lighting
             </button>
           </div>
           
-          <nav className={`${isMenuOpen ? 'flex' : 'hidden'} md:flex items-center gap-4`}>
+          <nav className={`${isMenuOpen ? 'flex' : 'hidden'} md:flex items-center gap-8`}>
             <button 
               onClick={() => scrollToSection('services')}
               className="text-primary-foreground/95 hover:text-primary-foreground hover:underline"
@@ -61,19 +61,17 @@ export default function Header({ className = "" }: HeaderProps) {
             >
               Reviews
             </button>
-            <Button 
-              variant="outline" 
-              size="sm"
+            <button 
               onClick={() => window.open('tel:14252246362')}
-              className="border-primary-foreground/50 text-primary-foreground hover:bg-primary-foreground hover:text-primary"
+              className="text-primary-foreground/95 hover:text-primary-foreground"
               data-testid="button-phone"
             >
               📞 (425) 224-6362
-            </Button>
+            </button>
             <Button 
               size="sm"
               onClick={() => scrollToSection('quote')}
-              className="bg-primary-foreground text-primary hover:bg-primary-foreground/90"
+              className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 px-4 py-1 text-sm"
               data-testid="button-quote-header"
             >
               Get Free Quote
