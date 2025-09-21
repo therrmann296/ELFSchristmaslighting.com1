@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
+import elfIcon from "@assets/Elf - isolated -no background - Copy_1758438845495.png";
 
 interface HeaderProps {
   className?: string;
@@ -21,8 +22,8 @@ export default function Header({ className = "" }: HeaderProps) {
       <div className="container mx-auto px-6 py-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-white text-4xl shadow-md">
-              🧝
+            <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-white shadow-md">
+              <img src={elfIcon} alt="E.L.F. Christmas Lighting logo" className="h-12 w-12 object-contain" />
             </div>
             <button 
               onClick={() => scrollToSection('top')}
