@@ -132,11 +132,8 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
       />
       <div className="absolute inset-0 bg-gradient-to-b from-black/30 to-black/40" />
       <SnowflakeAnimation />
-      
       <div className="container relative mx-auto px-6">
-        <h2 className="text-center text-3xl md:text-4xl font-serif font-bold text-white mb-8">
-          E.L.F. is the North Pole's preferred Christmas Decoration Agency
-        </h2>
+        <h2 className="text-center text-3xl md:text-4xl font-serif font-bold text-white mb-8">E.L.F. is the North Pole's Premier Christmas Decoration Agency</h2>
         
         <div className="space-y-6">
           {elfData.map((elf, index) => (
