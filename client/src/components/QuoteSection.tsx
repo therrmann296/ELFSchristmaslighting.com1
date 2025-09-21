@@ -134,7 +134,7 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
                   </div>
 
                   <div>
-                    <Label htmlFor="photo">Upload a Photo of Your House</Label>
+                    <Label htmlFor="photo">Upload a Photo of Your House (optional)</Label>
                     <Input
                       id="photo"
                       type="file"
