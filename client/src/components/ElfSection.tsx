@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import goldenSnowflakeBackground from "@assets/generated_images/Golden_snowflake_Christmas_background_18366f55.png";
+import elvesDecoratingImage from "@assets/Elves decorating house_1758439782175.png";
 
 interface ElfSectionProps {
   className?: string;
@@ -98,8 +98,8 @@ const ElfRow = ({ letter, title, description, index }: {
         {letter}
       </div>
       <div>
-        <h3 className="text-2xl font-bold text-secondary">{title}</h3>
-        <p className="text-secondary/90">{description}</p>
+        <h3 className="text-2xl font-bold text-white">{title}</h3>
+        <p className="text-white/90">{description}</p>
       </div>
     </div>
   );
@@ -128,11 +128,12 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
     <section className={`relative overflow-hidden py-16 ${className}`}>
       <div 
         className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${goldenSnowflakeBackground})` }}
+        style={{ backgroundImage: `url(${elvesDecoratingImage})` }}
       />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/30 to-black/40" />
       <SnowflakeAnimation />
       <div className="container relative mx-auto px-6">
-        <h2 className="text-center text-3xl md:text-4xl font-serif font-bold text-secondary mb-8">E.L.F. is the North Pole's Premier Christmas Decoration Agency</h2>
+        <h2 className="text-center text-3xl md:text-4xl font-serif font-bold text-white mb-8">E.L.F. is the North Pole's Premier Christmas Decoration Agency</h2>
         
         <div className="space-y-6">
           {elfData.map((elf, index) => (
