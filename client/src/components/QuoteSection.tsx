@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
 
 interface QuoteSectionProps {
@@ -24,37 +25,83 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
   });
   
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const { toast } = useToast();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // Validate all required fields
-    if (!formData.name || !formData.email || !formData.phone || !formData.address || 
-        !formData.contactMethod || !formData.budget || !formData.hearAbout) {
-      alert('Please fill in all required fields.');
-      setIsSubmitting(false);
-      return;
+    try {
+      // Validate all required fields
+      if (!formData.name || !formData.email || !formData.phone || !formData.address || 
+          !formData.contactMethod || !formData.budget || !formData.hearAbout) {
+        toast({
+          title: "Missing Information",
+          description: "Please fill in all required fields.",
+          variant: "destructive"
+        });
+        setIsSubmitting(false);
+        return;
+      }
+      
+      // Create FormData for file upload
+      const submitData = new FormData();
+      submitData.append('name', formData.name);
+      submitData.append('email', formData.email);
+      submitData.append('phone', formData.phone);
+      submitData.append('address', formData.address);
+      submitData.append('contactMethod', formData.contactMethod);
+      submitData.append('budget', formData.budget);
+      submitData.append('hearAbout', formData.hearAbout);
+      if (formData.ideas) submitData.append('ideas', formData.ideas);
+      if (formData.photo) submitData.append('photo', formData.photo);
+      
+      // Submit to API
+      const response = await fetch('/api/quote-request', {
+        method: 'POST',
+        body: submitData
+      });
+      
+      const result = await response.json();
+      
+      if (result.success) {
+        toast({
+          title: "Quote Request Submitted!",
+          description: "Thank you! We'll be in touch with your custom quote and mockup within 24 hours.",
+        });
+        
+        // Reset form
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          address: "",
+          contactMethod: "",
+          budget: "",
+          hearAbout: "",
+          photo: null,
+          ideas: ""
+        });
+        
+        // Reset file input
+        const fileInput = document.getElementById('photo') as HTMLInputElement;
+        if (fileInput) fileInput.value = '';
+        
+      } else {
+        toast({
+          title: "Submission Failed",
+          description: result.message || "There was an error submitting your request. Please try again.",
+          variant: "destructive"
+        });
+      }
+    } catch (error) {
+      console.error('Error submitting quote request:', error);
+      toast({
+        title: "Network Error",
+        description: "Unable to submit your request. Please check your connection and try again.",
+        variant: "destructive"
+      });
     }
-    
-    //todo: remove mock functionality
-    console.log('Quote form submitted:', formData);
-    
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    alert('Thank you! We\'ll be in touch with your custom quote and mockup within 24 hours.');
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      address: "",
-      contactMethod: "",
-      budget: "",
-      hearAbout: "",
-      photo: null,
-      ideas: ""
-    });
     
     setIsSubmitting(false);
   };
@@ -125,7 +172,7 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
 
                   <div>
                     <Label htmlFor="hearAbout">How did you hear about us? *</Label>
-                    <Select onValueChange={(value) => handleInputChange('hearAbout', value)}>
+                    <Select value={formData.hearAbout} onValueChange={(value) => handleInputChange('hearAbout', value)} required>
                       <SelectTrigger data-testid="select-hear-about">
                         <SelectValue placeholder="Select source" />
                       </SelectTrigger>
@@ -169,7 +216,7 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
 
                   <div>
                     <Label htmlFor="contactMethod">Preferred Contact Method *</Label>
-                    <Select onValueChange={(value) => handleInputChange('contactMethod', value)}>
+                    <Select value={formData.contactMethod} onValueChange={(value) => handleInputChange('contactMethod', value)} required>
                       <SelectTrigger data-testid="select-contact-method">
                         <SelectValue placeholder="How should we contact you?" />
                       </SelectTrigger>
@@ -183,7 +230,7 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
 
                   <div>
                     <Label htmlFor="budget">Project Budget *</Label>
-                    <Select onValueChange={(value) => handleInputChange('budget', value)}>
+                    <Select value={formData.budget} onValueChange={(value) => handleInputChange('budget', value)} required>
                       <SelectTrigger data-testid="select-budget">
                         <SelectValue placeholder="Our packages start at $1000" />
                       </SelectTrigger>
