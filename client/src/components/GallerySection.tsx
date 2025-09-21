@@ -48,9 +48,6 @@ const GalleryImageCard = ({
           data-testid={`img-gallery-${categoryId}-${index}`}
         />
       </AspectRatio>
-      <div className="p-3">
-        <h4 className="text-sm font-medium text-foreground">{image.title}</h4>
-      </div>
     </CardContent>
   </Card>
 );
