@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import goldSnowflakesImage from "@assets/background - gold and snowflakes_1758440228580.png";
 import redOneImage from "@assets/Red One pic_1758489600305.jpg";
 
@@ -118,43 +119,52 @@ const ElfRow = ({ letter, title, description, index }: {
   description: string; 
   index: number; 
 }) => {
-  const [isVisible, setIsVisible] = useState(false);
-  const rowRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  
+  // Track scroll progress for this element with proper offsets
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start 0.9", "end 0.1"]
+  });
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.2 }
-    );
-
-    if (rowRef.current) {
-      observer.observe(rowRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
+  // Transform scroll progress to opacity (appears on scroll down, disappears on scroll up)
+  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
+  const y = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [30, 0, 0, -30]);
 
   // Get the rest of the word after the first letter
   const restOfWord = title.slice(1);
 
   return (
-    <div
-      ref={rowRef}
-      className={`transition-all duration-700 ease-out ${
-        isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'
-      }`}
-      style={{ transitionDelay: `${index * 0.2}s` }}
-    >
-      <div className="flex items-end gap-0 mb-3">
-        <span className="text-6xl font-bold text-primary leading-none">{letter}</span>
-        <span className="text-3xl font-bold text-foreground leading-none pb-1">{restOfWord}</span>
-      </div>
-      <p className="text-muted-foreground text-lg pl-2">{description}</p>
+    <div ref={containerRef} className="relative">
+      <motion.div
+        style={{ 
+          opacity,
+          y
+        }}
+        className="transform-gpu"
+        transition={{ type: "tween", ease: "easeOut" }}
+      >
+        <div className="flex items-end gap-0 mb-3">
+          <motion.span 
+            className="text-6xl font-bold text-primary leading-none"
+            style={{ opacity }}
+          >
+            {letter}
+          </motion.span>
+          <motion.span 
+            className="text-3xl font-bold text-foreground leading-none pb-1"
+            style={{ opacity }}
+          >
+            {restOfWord}
+          </motion.span>
+        </div>
+        <motion.p 
+          className="text-muted-foreground text-lg pl-2"
+          style={{ opacity }}
+        >
+          {description}
+        </motion.p>
+      </motion.div>
     </div>
   );
 };
