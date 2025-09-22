@@ -211,7 +211,7 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
 
 
   return (
-    <section className={`relative overflow-hidden py-24 lg:py-32 ${className}`}>
+    <section id="about" className={`relative overflow-hidden py-24 lg:py-32 ${className}`}>
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ 
