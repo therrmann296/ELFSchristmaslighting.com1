@@ -147,7 +147,7 @@ export default function GallerySection({ className = "" }: GallerySectionProps) 
         <h2 className="text-center text-3xl md:text-4xl font-serif font-bold text-foreground mb-8">Gallery</h2>
         
         <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full">
-          <TabsList className="grid w-full grid-cols-3 mb-8">
+          <TabsList className="grid w-full grid-cols-3 gap-1 mb-8">
             {CATEGORIES.map((category) => (
               <TabsTrigger 
                 key={category.id} 
