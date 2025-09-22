@@ -92,9 +92,6 @@ export default function Header({ className = "" }: HeaderProps) {
         {isMenuOpen && (
           <div className="absolute right-4 top-full mt-2 w-64 bg-primary border border-primary-foreground/20 rounded-lg shadow-xl z-50 md:hidden">
             <div className="py-2">
-              <div className="text-center mb-2 pb-2 border-b border-primary-foreground/20">
-                <span className="text-sm font-bold text-primary-foreground">E.L.F. Christmas Lighting</span>
-              </div>
               <nav className="flex flex-col">
                 <button 
                   onClick={() => scrollToSection('about')} 
