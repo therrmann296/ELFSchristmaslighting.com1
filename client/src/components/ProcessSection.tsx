@@ -30,7 +30,7 @@ export default function ProcessSection({ className = "" }: ProcessSectionProps) 
     {
       step: 2,
       title: "The Elves Arrive", 
-      description: "Our professional, uniformed team arrives on schedule to bring your design to life with meticulous care."
+      description: "Our team arrives on schedule to bring your design to life with meticulous care"
     },
     {
       step: 3,
