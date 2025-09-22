@@ -58,7 +58,7 @@ export default function Hero({ className = "" }: HeroProps) {
             
             <div className="mt-6 rounded-xl bg-white/10 p-4 backdrop-blur-sm border border-white/25">
               <p className="italic text-sm mb-2">
-                "Last year I spent an entire weekend trying to put lights, almost fell off the roof, and still wasn't happy with my lights. This year we used elf christmas lighting and I didn't lift a finger! The kids got a kick out of watching the elves set up our display, 100% will be using them again next year"
+                "Last year I spent an entire weekend trying to put lights, almost fell off the roof, and still wasn't happy with my lights. This year we used elf christmas lighting and I didn't lift a finger!"
               </p>
               <div className="flex items-center justify-between text-accent">
                 <strong>– Jared L.</strong>
