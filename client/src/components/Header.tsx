@@ -34,7 +34,7 @@ export default function Header({ className = "" }: HeaderProps) {
             </button>
           </div>
           
-          <nav className={`${isMenuOpen ? 'flex' : 'hidden'} md:flex items-center gap-8`}>
+          <nav className="hidden md:flex items-center gap-8">
             <button 
               onClick={() => scrollToSection('about')}
               className="text-primary-foreground/95 hover:text-primary-foreground hover:underline"
