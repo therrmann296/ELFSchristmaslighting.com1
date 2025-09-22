@@ -15,7 +15,7 @@ export default function Footer({ className = "" }: FooterProps) {
             <div className="flex items-center gap-3 mb-4">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white">
                 <img 
-                  src="/attached_assets/image_1758578401334.png" 
+                  src="/attached_assets/image_1758578487550.png" 
                   alt="E.L.F. Christmas Lighting Logo"
                   className="h-6 w-6 object-contain"
                 />
