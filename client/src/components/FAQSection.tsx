@@ -38,7 +38,7 @@ export default function FAQSection({ className = "" }: FAQSectionProps) {
   ];
 
   return (
-    <section id="faq" className={`py-16 bg-[#2a1810] text-white ${className}`}>
+    <section id="faq" className={`pt-16 pb-8 bg-[#2a1810] text-white ${className}`}>
       <div className="container mx-auto px-6 max-w-4xl">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-serif font-bold text-white mb-4">

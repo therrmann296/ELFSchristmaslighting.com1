@@ -20,12 +20,6 @@ import AdminDashboard from "@/pages/AdminDashboard";
 
 // Main homepage component
 function HomePage() {
-  const scrollToQuote = () => {
-    const element = document.getElementById('quote');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -41,15 +35,6 @@ function HomePage() {
       </main>
       <FAQSection />
       <Footer />
-      
-      {/* Floating Quote Button - Mobile Only */}
-      <Button
-        onClick={scrollToQuote}
-        className="fixed bottom-6 right-6 z-40 md:hidden bg-primary text-primary-foreground hover:bg-primary/90 rounded-full h-14 w-14 shadow-lg"
-        data-testid="button-floating-quote"
-      >
-        💬
-      </Button>
     </div>
   );
 }
