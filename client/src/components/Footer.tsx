@@ -13,8 +13,12 @@ export default function Footer({ className = "" }: FooterProps) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-lg">
-                🧝
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white">
+                <img 
+                  src="/attached_assets/Elf - isolated -no background - Copy_1758438845495.png" 
+                  alt="E.L.F. Christmas Lighting Logo"
+                  className="h-6 w-6 object-contain"
+                />
               </div>
               <strong className="text-lg">E.L.F. Christmas Lighting</strong>
             </div>
