@@ -8,7 +8,7 @@ export default function Footer({ className = "" }: FooterProps) {
   };
 
   return (
-    <footer className={`bg-primary text-primary-foreground mt-4 py-10 ${className}`}>
+    <footer className={`bg-primary text-primary-foreground py-10 ${className}`}>
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
