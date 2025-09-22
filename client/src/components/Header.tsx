@@ -20,7 +20,64 @@ export default function Header({ className = "" }: HeaderProps) {
   return (
     <header className={`sticky top-0 z-50 bg-primary text-primary-foreground shadow-lg ${className}`}>
       <div className="container mx-auto px-6 py-2">
-        <div className="flex justify-end">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="flex h-12 w-12 items-center justify-center">
+              <img src={elfIcon} alt="E.L.F. Christmas Lighting logo" className="h-10 w-10 object-contain" />
+            </div>
+            <button 
+              onClick={() => scrollToSection('top')}
+              className="text-lg font-bold text-primary-foreground hover:opacity-90"
+              data-testid="link-brand"
+            >
+              E.L.F. Christmas Lighting
+            </button>
+          </div>
+          
+          <nav className={`${isMenuOpen ? 'flex' : 'hidden'} md:flex items-center gap-8`}>
+            <button 
+              onClick={() => scrollToSection('about')}
+              className="text-primary-foreground/95 hover:text-primary-foreground hover:underline"
+              data-testid="link-about"
+            >About Us</button>
+            <button 
+              onClick={() => scrollToSection('process')}
+              className="text-primary-foreground/95 hover:text-primary-foreground hover:underline"
+              data-testid="link-process"
+            >
+              Our process
+            </button>
+            <button 
+              onClick={() => scrollToSection('gallery')}
+              className="text-primary-foreground/95 hover:text-primary-foreground hover:underline"
+              data-testid="link-gallery"
+            >
+              Gallery
+            </button>
+            <button 
+              onClick={() => scrollToSection('reviews')}
+              className="text-primary-foreground/95 hover:text-primary-foreground hover:underline"
+              data-testid="link-reviews"
+            >
+              Reviews
+            </button>
+            <button 
+              onClick={() => window.open('tel:14252246362')}
+              className="text-primary-foreground/95 hover:text-primary-foreground"
+              data-testid="button-phone"
+            >
+              📞 (425) 224-6362
+            </button>
+            <Button 
+              size="sm"
+              onClick={() => scrollToSection('quote')}
+              className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 px-4 py-1 text-sm"
+              data-testid="button-quote-header"
+            >
+              Get Free Quote
+            </Button>
+          </nav>
+          
           <Button
             variant="ghost"
             size="sm"
