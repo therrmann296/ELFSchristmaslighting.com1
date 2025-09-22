@@ -152,7 +152,7 @@ export default function GallerySection({ className = "" }: GallerySectionProps) 
               <TabsTrigger 
                 key={category.id} 
                 value={category.id}
-                className="text-sm font-medium"
+                className="text-xs sm:text-sm font-medium px-1 sm:px-3 whitespace-nowrap overflow-hidden text-ellipsis"
               >
                 {category.label}
               </TabsTrigger>
