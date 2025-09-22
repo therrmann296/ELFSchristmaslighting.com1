@@ -90,43 +90,43 @@ export default function Header({ className = "" }: HeaderProps) {
         </div>
         
         {isMenuOpen && (
-          <div className="absolute left-0 right-0 top-full bg-primary border-t border-primary-foreground/20 shadow-xl z-50 md:hidden">
-            <div className="px-6 py-4">
-              <div className="text-center mb-4 pb-2 border-b border-primary-foreground/20">
-                <span className="text-lg font-bold text-primary-foreground">E.L.F. Christmas Lighting</span>
+          <div className="absolute right-4 top-full mt-2 w-64 bg-primary border border-primary-foreground/20 rounded-lg shadow-xl z-50 md:hidden">
+            <div className="py-2">
+              <div className="text-center mb-2 pb-2 border-b border-primary-foreground/20">
+                <span className="text-sm font-bold text-primary-foreground">E.L.F. Christmas Lighting</span>
               </div>
-              <nav className="flex flex-col space-y-3">
+              <nav className="flex flex-col">
                 <button 
                   onClick={() => scrollToSection('about')} 
-                  className="text-left py-3 px-4 text-primary-foreground/95 hover:text-primary-foreground hover:bg-primary-foreground/10 rounded-md transition-all duration-200"
+                  className="text-left py-2 px-4 text-primary-foreground/95 hover:text-primary-foreground hover:bg-primary-foreground/10 transition-all duration-200"
                   data-testid="mobile-link-about"
                 >
                   About Us
                 </button>
                 <button 
                   onClick={() => scrollToSection('process')} 
-                  className="text-left py-3 px-4 text-primary-foreground/95 hover:text-primary-foreground hover:bg-primary-foreground/10 rounded-md transition-all duration-200"
+                  className="text-left py-2 px-4 text-primary-foreground/95 hover:text-primary-foreground hover:bg-primary-foreground/10 transition-all duration-200"
                   data-testid="mobile-link-process"
                 >
                   Our process
                 </button>
                 <button 
                   onClick={() => scrollToSection('gallery')} 
-                  className="text-left py-3 px-4 text-primary-foreground/95 hover:text-primary-foreground hover:bg-primary-foreground/10 rounded-md transition-all duration-200"
+                  className="text-left py-2 px-4 text-primary-foreground/95 hover:text-primary-foreground hover:bg-primary-foreground/10 transition-all duration-200"
                   data-testid="mobile-link-gallery"
                 >
                   Gallery
                 </button>
                 <button 
                   onClick={() => scrollToSection('reviews')} 
-                  className="text-left py-3 px-4 text-primary-foreground/95 hover:text-primary-foreground hover:bg-primary-foreground/10 rounded-md transition-all duration-200"
+                  className="text-left py-2 px-4 text-primary-foreground/95 hover:text-primary-foreground hover:bg-primary-foreground/10 transition-all duration-200"
                   data-testid="mobile-link-reviews"
                 >
                   Reviews
                 </button>
                 <button 
                   onClick={() => scrollToSection('faq')} 
-                  className="text-left py-3 px-4 text-primary-foreground/95 hover:text-primary-foreground hover:bg-primary-foreground/10 rounded-md transition-all duration-200"
+                  className="text-left py-2 px-4 text-primary-foreground/95 hover:text-primary-foreground hover:bg-primary-foreground/10 transition-all duration-200"
                   data-testid="mobile-link-faq"
                 >
                   FAQ
