@@ -36,9 +36,9 @@ export default function Header({ className = "" }: HeaderProps) {
           
           <nav className={`${isMenuOpen ? 'flex' : 'hidden'} md:flex items-center gap-8`}>
             <button 
-              onClick={() => scrollToSection('services')}
+              onClick={() => scrollToSection('about')}
               className="text-primary-foreground/95 hover:text-primary-foreground hover:underline"
-              data-testid="link-services"
+              data-testid="link-about"
             >About Us</button>
             <button 
               onClick={() => scrollToSection('process')}
@@ -90,11 +90,49 @@ export default function Header({ className = "" }: HeaderProps) {
         </div>
         
         {isMenuOpen && (
-          <div className="mt-4 flex flex-col gap-2 md:hidden">
-            <button onClick={() => scrollToSection('services')} className="text-left text-primary-foreground/95 hover:text-primary-foreground">About Us</button>
-            <button onClick={() => scrollToSection('process')} className="text-left text-primary-foreground/95 hover:text-primary-foreground">Our process</button>
-            <button onClick={() => scrollToSection('gallery')} className="text-left text-primary-foreground/95 hover:text-primary-foreground">Gallery</button>
-            <button onClick={() => scrollToSection('reviews')} className="text-left text-primary-foreground/95 hover:text-primary-foreground">Reviews</button>
+          <div className="absolute left-0 right-0 top-full bg-primary border-t border-primary-foreground/20 shadow-xl z-50 md:hidden">
+            <div className="px-6 py-4">
+              <div className="text-center mb-4 pb-2 border-b border-primary-foreground/20">
+                <span className="text-lg font-bold text-primary-foreground">E.L.F. Christmas Lighting</span>
+              </div>
+              <nav className="flex flex-col space-y-3">
+                <button 
+                  onClick={() => scrollToSection('about')} 
+                  className="text-left py-3 px-4 text-primary-foreground/95 hover:text-primary-foreground hover:bg-primary-foreground/10 rounded-md transition-all duration-200"
+                  data-testid="mobile-link-about"
+                >
+                  About Us
+                </button>
+                <button 
+                  onClick={() => scrollToSection('process')} 
+                  className="text-left py-3 px-4 text-primary-foreground/95 hover:text-primary-foreground hover:bg-primary-foreground/10 rounded-md transition-all duration-200"
+                  data-testid="mobile-link-process"
+                >
+                  Our process
+                </button>
+                <button 
+                  onClick={() => scrollToSection('gallery')} 
+                  className="text-left py-3 px-4 text-primary-foreground/95 hover:text-primary-foreground hover:bg-primary-foreground/10 rounded-md transition-all duration-200"
+                  data-testid="mobile-link-gallery"
+                >
+                  Gallery
+                </button>
+                <button 
+                  onClick={() => scrollToSection('reviews')} 
+                  className="text-left py-3 px-4 text-primary-foreground/95 hover:text-primary-foreground hover:bg-primary-foreground/10 rounded-md transition-all duration-200"
+                  data-testid="mobile-link-reviews"
+                >
+                  Reviews
+                </button>
+                <button 
+                  onClick={() => scrollToSection('faq')} 
+                  className="text-left py-3 px-4 text-primary-foreground/95 hover:text-primary-foreground hover:bg-primary-foreground/10 rounded-md transition-all duration-200"
+                  data-testid="mobile-link-faq"
+                >
+                  FAQ
+                </button>
+              </nav>
+            </div>
           </div>
         )}
       </div>
