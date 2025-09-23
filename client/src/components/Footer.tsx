@@ -56,7 +56,7 @@ export default function Footer({ className = "" }: FooterProps) {
           </div>
           
           <div>
-            <p className="text-primary-foreground/90 mb-4">We service Bellevue and the surrounding areas</p>
+            <p className="mb-4 text-[#fafafa]">We service Bellevue and the surrounding areas</p>
             <div className="rounded-lg overflow-hidden border-2 border-primary-foreground/20">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.15862048273!2d-122.33450485000001!3d47.610109850000005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x54906ca9c82e78b9%3A0x6e8b2e76e5e6a25a!2sBellevue%2C%20WA!5e0!3m2!1sen!2sus!4v1640995200001!5m2!1sen!2sus"
