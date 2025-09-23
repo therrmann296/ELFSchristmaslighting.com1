@@ -35,15 +35,19 @@ export default function Footer({ className = "" }: FooterProps) {
           
           <div>
             <h4 className="font-semibold mb-4">Service Areas</h4>
-            <ul className="space-y-2 text-primary-foreground/90">
-              <li>Seattle & Bellevue</li>
-              <li>Kirkland & Redmond</li>
-              <li>Issaquah & Woodinville</li>
-              <li>Mercer Island & Medina</li>
-              <li>North Bend & Auburn</li>
-              <li>New Castle</li>
-              <li>And surrounding areas</li>
-            </ul>
+            <div className="grid grid-cols-2 gap-x-4">
+              <ul className="space-y-2 text-primary-foreground/90">
+                <li>Seattle & Bellevue</li>
+                <li>Kirkland & Redmond</li>
+                <li>Issaquah & Woodinville</li>
+                <li>Mercer Island & Medina</li>
+              </ul>
+              <ul className="space-y-2 text-primary-foreground/90">
+                <li>North Bend & Auburn</li>
+                <li>New Castle</li>
+                <li>And surrounding areas</li>
+              </ul>
+            </div>
           </div>
           
           <div>
