@@ -56,6 +56,7 @@ export default function Footer({ className = "" }: FooterProps) {
           </div>
           
           <div>
+            <p className="text-primary-foreground/90 mb-2">We service Bellevue and the surrounding areas</p>
             <h4 className="font-semibold mb-4">Our Service Area</h4>
             <div className="rounded-lg overflow-hidden border-2 border-primary-foreground/20">
               <iframe
