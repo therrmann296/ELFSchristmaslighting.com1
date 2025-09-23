@@ -10,7 +10,7 @@ export default function Footer({ className = "" }: FooterProps) {
   return (
     <footer className={`bg-primary text-primary-foreground py-10 ${className}`}>
       <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div>
             <div className="mb-4">
               <strong className="text-lg">E.L.F. Christmas Lighting</strong>
@@ -44,6 +44,23 @@ export default function Footer({ className = "" }: FooterProps) {
               <li>New Castle</li>
               <li>And surrounding areas</li>
             </ul>
+          </div>
+          
+          <div>
+            <h4 className="font-semibold mb-4">Our Service Area</h4>
+            <div className="rounded-lg overflow-hidden border-2 border-primary-foreground/20">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d172130.64705089943!2d-122.50175875!3d47.6062095!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5490102c93e83355%3A0x102565466944d59a!2sSeattle%2C%20WA!5e0!3m2!1sen!2sus!4v1640995200000!5m2!1sen!2sus"
+                width="100%"
+                height="200"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="E.L.F. Christmas Lighting Service Area - Seattle, WA"
+                data-testid="map-service-area"
+              />
+            </div>
           </div>
         </div>
         
