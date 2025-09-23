@@ -272,9 +272,8 @@ Reference gallery for inspiration:
               
               <Button 
                 type="submit" 
-                size="lg"
                 disabled={isSubmitting}
-                className="w-full bg-red-600 hover:bg-red-700 text-white font-medium py-3"
+                className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-4 text-base md:py-5 md:text-lg"
                 data-testid="button-submit-quote"
               >
                 {isSubmitting ? 'Submitting...' : 'Submit'}

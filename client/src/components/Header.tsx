@@ -69,9 +69,8 @@ export default function Header({ className = "" }: HeaderProps) {
               📞 (425) 224-6362
             </button>
             <Button 
-              size="sm"
               onClick={() => scrollToSection('quote')}
-              className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 px-4 py-1 text-sm"
+              className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 px-4 py-2 text-sm md:px-6 md:py-3 md:text-base font-medium"
               data-testid="button-quote-header"
             >
               Get Free Quote
