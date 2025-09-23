@@ -9,11 +9,17 @@ const ReviewCard = ({ stars, review, author }: {
   review: string; 
   author: string; 
 }) => (
-  <Card className="bg-white/10 border-white/30 text-secondary-foreground backdrop-blur-sm">
+  <Card className="bg-white/10 border-white/30 text-secondary-foreground backdrop-blur-sm" itemScope itemType="https://schema.org/Review">
     <CardContent className="p-6">
-      <div className="mb-3 text-accent">{stars}</div>
-      <p className="italic mb-4 text-sm leading-relaxed">"{review}"</p>
-      <p className="font-semibold">{author}</p>
+      <div className="mb-3 text-accent" itemProp="reviewRating" itemScope itemType="https://schema.org/Rating">
+        <meta itemProp="ratingValue" content="5" />
+        <meta itemProp="bestRating" content="5" />
+        {stars}
+      </div>
+      <blockquote className="italic mb-4 text-sm leading-relaxed" itemProp="reviewBody">"{review}"</blockquote>
+      <cite className="font-semibold" itemProp="author" itemScope itemType="https://schema.org/Person">
+        <span itemProp="name">{author}</span>
+      </cite>
     </CardContent>
   </Card>
 );
