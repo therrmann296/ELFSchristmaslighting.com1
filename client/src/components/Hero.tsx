@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import heroImage from "@assets/generated_images/Elves_decorating_snowy_roof_2b35441b.png";
-import houseImage from "@assets/Nice house with garland_1758751786048.png";
+import houseImage from "@assets/image_1758752111824.png";
 
 interface HeroProps {
   className?: string;
