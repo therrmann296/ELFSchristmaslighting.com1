@@ -32,7 +32,7 @@ export default function Hero({ className = "" }: HeroProps) {
             </p>
             
             
-            <div className="flex flex-col items-start md:items-start gap-2">
+            <div className="flex flex-col items-center gap-2">
               <Button 
                 onClick={scrollToQuote}
                 className="bg-primary text-primary-foreground hover:bg-primary/90 py-4 text-base md:py-3 md:text-base font-semibold w-full md:w-auto md:px-8"
