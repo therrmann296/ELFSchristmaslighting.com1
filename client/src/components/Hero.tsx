@@ -32,7 +32,7 @@ export default function Hero({ className = "" }: HeroProps) {
             </p>
             
             
-            <div className="flex flex-col items-center gap-2">
+            <div className="flex flex-col items-center md:items-start gap-2">
               <Button 
                 onClick={scrollToQuote}
                 className="bg-primary text-primary-foreground hover:bg-primary/90 py-4 text-base md:py-3 md:text-base font-semibold w-full md:w-auto md:px-8"
@@ -40,7 +40,14 @@ export default function Hero({ className = "" }: HeroProps) {
               >
                 See Your Home's Potential
               </Button>
-              <p className="text-xs opacity-70 text-white">30 second form - No Obligation - No Scamy Marketing</p>
+              <div className="text-xs opacity-70 text-white">
+                <p className="md:hidden">30 second form - No Obligation - No Scamy Marketing</p>
+                <ul className="hidden md:block space-y-1">
+                  <li>• 30 second form</li>
+                  <li>• No Obligation</li>
+                  <li>• No Scamy Marketing</li>
+                </ul>
+              </div>
             </div>
           </div>
           
