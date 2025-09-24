@@ -1,4 +1,4 @@
-import houseImage from "@assets/image_1758489061671.png";
+import houseImage from "@assets/image_1758752183921.png";
 
 interface MobileHeroSupportProps {
   className?: string;
