@@ -76,7 +76,7 @@ export default function Hero({ className = "" }: HeroProps) {
           
           {/* House image - hidden on mobile, shown on desktop */}
           <div className="hidden lg:flex relative justify-center lg:justify-end">
-            <div className="relative max-w-lg w-1/3">
+            <div className="relative max-w-2xl w-2/3">
               <div className="relative bg-white p-2 rounded-xl shadow-2xl transform hover:scale-105 transition-transform duration-300">
                 <img 
                   src={houseImage} 
