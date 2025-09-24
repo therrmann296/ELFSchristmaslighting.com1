@@ -295,7 +295,7 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
                   </div>
                 </div>
                 <div className="flex items-start gap-2">
-                  <span className="text-xl">✨</span>
+                  <span className="text-xl">🎅</span>
                   <div>
                     <div className="font-semibold text-foreground">A touch of Christmas Whimsy</div>
                     <div className="text-sm text-foreground/70">Making the season magical and memorable</div>
