@@ -29,7 +29,7 @@ export default function Hero({ className = "" }: HeroProps) {
               Bellevue's Premier Christmas Light Installation Service
             </h1>
             <p className="text-lg opacity-90">
-              E.L.F. Christmas Lighting provides premier, all-inclusive service. From custom design to post-season storage, we handle everything.
+              From breathtaking custom designs to complete seasonal care, we transform your home into a holiday masterpiece—without you lifting a finger.
             </p>
             
             <div className="flex flex-wrap gap-4 py-2">
