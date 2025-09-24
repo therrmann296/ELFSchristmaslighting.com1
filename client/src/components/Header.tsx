@@ -127,6 +127,13 @@ export default function Header({ className = "" }: HeaderProps) {
                 >
                   FAQ
                 </button>
+                <button 
+                  onClick={() => scrollToSection('quote')} 
+                  className="text-left py-2 px-4 text-primary-foreground/95 hover:text-primary-foreground hover:bg-primary-foreground/10 transition-all duration-200"
+                  data-testid="mobile-link-quote"
+                >
+                  Request Your Quote
+                </button>
               </nav>
             </div>
           </div>
