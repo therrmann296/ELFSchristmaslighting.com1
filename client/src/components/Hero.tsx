@@ -63,15 +63,6 @@ export default function Hero({ className = "" }: HeroProps) {
             >
               Start Your Holiday Magic
             </Button>
-            
-            {/* Testimonial - hidden on mobile, shown on desktop */}
-            <div className="hidden lg:block rounded-xl bg-white/10 p-4 backdrop-blur-sm border border-white/25" data-testid="testimonial-desktop">
-              <p className="italic text-sm mb-2">"Last year I spent an entire weekend trying to put lights, almost fell off the roof, and still wasn't happy with my lights. This year we used ELF Christmas lighting and we could not be more pleased with the custom design and flawless installation. I went to work like usual and came home to my house completely ready for the holiday. Worth every penny!"</p>
-              <div className="flex items-center justify-between text-accent">
-                <strong>– Jared L.</strong>
-                <span>★★★★★</span>
-              </div>
-            </div>
           </div>
           
           {/* House image - hidden on mobile, shown on desktop */}
