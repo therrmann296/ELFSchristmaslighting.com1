@@ -1,8 +1,27 @@
 import { Card, CardContent } from "@/components/ui/card";
+import { motion } from "framer-motion";
 
 interface ProcessSectionProps {
   className?: string;
 }
+
+// Animation variants for smooth scroll-triggered effects
+const cardVariants = {
+  hidden: { 
+    opacity: 0, 
+    y: 30,
+    scale: 0.95
+  },
+  visible: { 
+    opacity: 1, 
+    y: 0, 
+    scale: 1,
+    transition: { 
+      duration: 0.6,
+      ease: "easeOut"
+    }
+  }
+};
 
 const ProcessStep = ({ step, title, subtitle, description }: { 
   step: number; 
@@ -10,16 +29,21 @@ const ProcessStep = ({ step, title, subtitle, description }: {
   subtitle: string;
   description: string; 
 }) => (
-  <Card className="text-center hover-elevate">
-    <CardContent className="p-6">
-      <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground text-lg font-bold">
-        {step}
-      </div>
-      <h3 className="mb-2 text-lg font-semibold">{title}</h3>
-      <h4 className="mb-3 text-base font-medium text-primary">{subtitle}</h4>
-      <p className="text-muted-foreground text-sm leading-relaxed">{description}</p>
-    </CardContent>
-  </Card>
+  <motion.div
+    variants={cardVariants}
+    className="text-center"
+  >
+    <Card className="hover-elevate">
+      <CardContent className="p-6">
+        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground text-lg font-bold">
+          {step}
+        </div>
+        <h3 className="mb-2 text-lg font-semibold">{title}</h3>
+        <h4 className="mb-3 text-base font-medium text-primary">{subtitle}</h4>
+        <p className="text-muted-foreground text-sm leading-relaxed">{description}</p>
+      </CardContent>
+    </Card>
+  </motion.div>
 );
 
 export default function ProcessSection({ className = "" }: ProcessSectionProps) {
