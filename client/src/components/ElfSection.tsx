@@ -260,9 +260,7 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
               <div className="text-center md:text-left">The E.L.F. Difference</div>
             </h3>
             <div className="flex-grow flex flex-col justify-start">
-              <p className="text-lg text-foreground/90 leading-relaxed mb-8">
-                We aren't just some pressure washing or landscape company doing off season work. We are a Christmas lighting installation company first and foremost and that is the ONLY thing we do. This means that when you hire E.L.F. you hire specialists that have one job and that is to provide you with a christmas lighting experience so special that somehow you'll actually look forward to the darker days of the PNW summer.
-              </p>
+              <p className="text-lg text-foreground/90 leading-relaxed mb-8">We aren't just some pressure washing or landscape company doing off season work. We are a Christmas lighting installation company first and foremost and that is the ONLY thing we do. This means that when you hire E.L.F. you hire specialists that have one job and that is to provide you with a christmas lighting experience so special that somehow you'll actually look forward to the darker days of the PNW winter.</p>
               
               {/* Feature badges */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

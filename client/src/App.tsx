@@ -7,7 +7,6 @@ import { Switch, Route } from "wouter";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import MobileHeroSupport from "@/components/MobileHeroSupport";
 import ElfSection from "@/components/ElfSection";
 import ProcessSection from "@/components/ProcessSection";
 import ServicesSection from "@/components/ServicesSection";
@@ -27,7 +26,6 @@ function HomePage() {
       <Header />
       <main>
         <Hero />
-        <MobileHeroSupport />
         <ElfSection />
         <ProcessSection />
         <GallerySection />
