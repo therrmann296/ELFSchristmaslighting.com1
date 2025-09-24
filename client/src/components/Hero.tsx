@@ -32,13 +32,16 @@ export default function Hero({ className = "" }: HeroProps) {
             </p>
             
             
-            <Button 
-              onClick={scrollToQuote}
-              className="bg-primary text-primary-foreground hover:bg-primary/90 py-4 text-base md:py-3 md:text-base font-semibold w-full md:w-auto md:px-8"
-              data-testid="button-hero-quote"
-            >
-              See Your Home's Potential
-            </Button>
+            <div className="flex flex-col items-start md:items-start gap-2">
+              <Button 
+                onClick={scrollToQuote}
+                className="bg-primary text-primary-foreground hover:bg-primary/90 py-4 text-base md:py-3 md:text-base font-semibold w-full md:w-auto md:px-8"
+                data-testid="button-hero-quote"
+              >
+                See Your Home's Potential
+              </Button>
+              <p className="text-xs opacity-70 text-white">30 second form - No Obligation</p>
+            </div>
           </div>
           
           {/* House image - hidden on mobile, shown on desktop */}
