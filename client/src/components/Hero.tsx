@@ -33,17 +33,26 @@ export default function Hero({ className = "" }: HeroProps) {
             </p>
             
             <div className="flex flex-wrap gap-4 py-2">
-              <div className="flex items-center gap-2">
+              <div className="flex items-start gap-2">
                 <span>🛡️</span>
-                <span>Licensed and Insured</span>
+                <div>
+                  <div className="font-semibold">Fully Licensed & Insured</div>
+                  <div className="text-sm opacity-80">Protected peace of mind</div>
+                </div>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-start gap-2">
                 <span>⭐</span>
-                <span>5-Star Rated</span>
+                <div>
+                  <div className="font-semibold">5-Star White Glove Service</div>
+                  <div className="text-sm opacity-80">Concierge-level care from start to finish</div>
+                </div>
               </div>
-              <div className="flex items-center gap-2">
-                <span>⚡</span>
-                <span>Commercial-Grade LEDs</span>
+              <div className="flex items-start gap-2">
+                <span>💡</span>
+                <div>
+                  <div className="font-semibold">Commercial-Grade LED Brilliance</div>
+                  <div className="text-sm opacity-80">Professional quality that outshines the rest</div>
+                </div>
               </div>
             </div>
             
