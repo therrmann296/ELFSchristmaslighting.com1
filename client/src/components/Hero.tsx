@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import heroImage from "@assets/generated_images/Elves_decorating_snowy_roof_2b35441b.png";
-import houseImage from "@assets/image_1758752111824.png";
+import houseImage from "@assets/image_1758752183921.png";
 
 interface HeroProps {
   className?: string;
@@ -76,7 +76,7 @@ export default function Hero({ className = "" }: HeroProps) {
           
           {/* House image - hidden on mobile, shown on desktop */}
           <div className="hidden lg:flex relative justify-center lg:justify-end">
-            <div className="relative max-w-2xl w-1/2">
+            <div className="relative max-w-lg w-1/3">
               <div className="relative bg-white p-2 rounded-xl shadow-2xl transform hover:scale-105 transition-transform duration-300">
                 <img 
                   src={houseImage} 
