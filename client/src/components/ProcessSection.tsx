@@ -46,7 +46,7 @@ export default function ProcessSection({ className = "" }: ProcessSectionProps) 
       step: 4,
       title: "Seamless Removal & Storage",
       subtitle: "We'll Handle Next Year Too",
-      description: "After the holidays, we carefully remove, label, and store your entire display in our secure facility. Same beautiful design ready for next season—or create something new!"
+      description: "After the holidays, we carefully remove, label, and store the entire display in our secure facility. Same beautiful design ready for next season—or create something new!"
     }
   ];
 
