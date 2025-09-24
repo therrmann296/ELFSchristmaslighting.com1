@@ -32,7 +32,7 @@ export default function Hero({ className = "" }: HeroProps) {
               From breathtaking custom designs to complete seasonal care, we transform your home into a holiday masterpiece—without you lifting a finger.
             </p>
             
-            <div className="flex flex-wrap gap-4 py-2">
+            <div className="flex flex-col space-y-3 py-2">
               <div className="flex items-start gap-2">
                 <span>🛡️</span>
                 <div>
