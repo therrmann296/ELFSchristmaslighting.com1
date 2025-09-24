@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import goldSnowflakesImage from "@assets/background - gold and snowflakes_1758440228580.png";
-import redOneImage from "@assets/Red One pic_1758489600305.jpg";
 
 interface ElfSectionProps {
   className?: string;
@@ -233,28 +232,11 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
             titleVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-16'
           }`}
         >
-          The E.L.F.
+          About the E.L.F. Organization
         </h2>
         
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-stretch">
-          {/* Left Column - Red One Reference */}
-          <div className="flex flex-col">
-            <h3 className="text-center text-2xl md:text-3xl font-serif font-bold text-foreground mb-6">
-              You may have seen our sister organization on the popular movie Red One
-            </h3>
-            <div className="relative w-full flex-grow flex items-center">
-              <img 
-                src={redOneImage} 
-                alt="ELF organization featured in the Red One movie"
-                className="w-full h-auto rounded-lg shadow-lg"
-                loading="lazy"
-                decoding="async"
-                data-testid="img-red-one"
-              />
-            </div>
-          </div>
-          
-          {/* Right Column - ELF Animation */}
+          {/* Left Column - ELF Animation */}
           <div className="flex flex-col">
             <h3 className="text-2xl md:text-3xl font-serif font-bold text-foreground mb-6">
               <div className="text-center md:text-left">WE however are Santa's premier Christmas Decoration agency in the North Pole</div>
@@ -269,6 +251,18 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
                   index={index}
                 />
               ))}
+            </div>
+          </div>
+          
+          {/* Right Column - Why Choose Us */}
+          <div className="flex flex-col">
+            <h3 className="text-2xl md:text-3xl font-serif font-bold text-foreground mb-6">
+              <div className="text-center md:text-left">Why Choose Us</div>
+            </h3>
+            <div className="flex-grow flex flex-col justify-start">
+              <p className="text-lg text-foreground/90 leading-relaxed">
+                We aren't just some pressure washing or landscape company doing off season work. We are a Christmas lighting installation company first and foremost and that is the ONLY thing we do. This means that when you hire E.L.F. you hire specialists that have one job and that is to provide you with a christmas lighting experience so special that somehow you'll actually look forward to the darker days of the PNW summer.
+              </p>
             </div>
           </div>
         </div>
