@@ -21,7 +21,6 @@ export default function Hero({ className = "" }: HeroProps) {
         style={{ backgroundImage: `url(${heroImage})` }}
       />
       <div className="absolute inset-0 bg-gradient-to-b from-black/45 to-black/55" />
-      
       <div className="container relative mx-auto px-6 py-18">
         <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-9 items-center min-h-[75vh]">
           <div className="space-y-4 text-white">
@@ -65,9 +64,7 @@ export default function Hero({ className = "" }: HeroProps) {
             </Button>
             
             <div className="mt-6 rounded-xl bg-white/10 p-4 backdrop-blur-sm border border-white/25">
-              <p className="italic text-sm mb-2">
-                "Last year I spent an entire weekend trying to put lights, almost fell off the roof, and still wasn't happy with my lights. This year we used elf christmas lighting and I didn't lift a finger!"
-              </p>
+              <p className="italic text-sm mb-2">"Last year I spent an entire weekend trying to put lights, almost fell off the roof, and still wasn't happy with my lights. This year we used ELF Christmas lighting and we could not be more pleased with the custom design and flawless installation. I went to work like usual and came home to my house completely ready for the holiday. Worth every penny!"</p>
               <div className="flex items-center justify-between text-accent">
                 <strong>– Jared L.</strong>
                 <span>★★★★★</span>
