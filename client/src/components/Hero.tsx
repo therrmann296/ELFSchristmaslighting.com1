@@ -34,7 +34,7 @@ export default function Hero({ className = "" }: HeroProps) {
             
             <Button 
               onClick={scrollToQuote}
-              className="bg-primary text-primary-foreground hover:bg-primary/90 px-6 py-4 text-base md:px-8 md:py-5 md:text-lg font-semibold"
+              className="bg-primary text-primary-foreground hover:bg-primary/90 py-4 text-base md:py-5 md:text-lg font-semibold w-full"
               data-testid="button-hero-quote"
             >
               Request Your No Obligation Quote Here
