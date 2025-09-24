@@ -28,7 +28,7 @@ export default function Hero({ className = "" }: HeroProps) {
               Bellevue's Premier Christmas Light Installation Service
             </h1>
             <p className="text-lg opacity-90">
-              From breathtaking custom designs to complete seasonal care, we transform your home into a holiday masterpiece—without you lifting a finger.
+              Custom designs. Professional installation. Complete seasonal care. Zero hassle.
             </p>
             
             
