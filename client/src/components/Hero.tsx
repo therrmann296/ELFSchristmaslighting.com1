@@ -64,41 +64,18 @@ export default function Hero({ className = "" }: HeroProps) {
               Start Your Holiday Magic
             </Button>
             
-            <div className="mt-6 rounded-xl bg-white/10 p-4 backdrop-blur-sm border border-white/25">
+            {/* Testimonial - hidden on mobile, shown on desktop */}
+            <div className="hidden lg:block mt-6 rounded-xl bg-white/10 p-4 backdrop-blur-sm border border-white/25">
               <p className="italic text-sm mb-2">"Last year I spent an entire weekend trying to put lights, almost fell off the roof, and still wasn't happy with my lights. This year we used ELF Christmas lighting and we could not be more pleased with the custom design and flawless installation. I went to work like usual and came home to my house completely ready for the holiday. Worth every penny!"</p>
               <div className="flex items-center justify-between text-accent">
                 <strong>– Jared L.</strong>
                 <span>★★★★★</span>
               </div>
             </div>
-            
-            {/* Feature badges - shown on mobile after testimonial, hidden on desktop */}
-            <div className="lg:hidden flex flex-col space-y-3 py-4 mt-6">
-              <div className="flex items-start gap-2">
-                <span>🛡️</span>
-                <div>
-                  <div className="font-semibold">Fully Licensed & Insured</div>
-                  <div className="text-sm opacity-80">Protected peace of mind</div>
-                </div>
-              </div>
-              <div className="flex items-start gap-2">
-                <span>⭐</span>
-                <div>
-                  <div className="font-semibold">5-Star White Glove Service</div>
-                  <div className="text-sm opacity-80">Concierge-level care from start to finish</div>
-                </div>
-              </div>
-              <div className="flex items-start gap-2">
-                <span>💡</span>
-                <div>
-                  <div className="font-semibold">Commercial-Grade LED Brilliance</div>
-                  <div className="text-sm opacity-80">Professional quality that outshines the rest</div>
-                </div>
-              </div>
-            </div>
           </div>
           
-          <div className="relative flex justify-center lg:justify-end">
+          {/* House image - hidden on mobile, shown on desktop */}
+          <div className="hidden lg:flex relative justify-center lg:justify-end">
             <div className="relative max-w-2xl w-full">
               <div className="relative bg-white p-2 rounded-xl shadow-2xl transform hover:scale-105 transition-transform duration-300">
                 <img 
