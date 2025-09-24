@@ -122,7 +122,7 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
           <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4">
             Begin Your Holiday Transformation
           </h2>
-          <p className="text-muted-foreground text-left font-bold">We hate filling out forms too, but this gives us the best opportunity to help create your most memorable Christmas yet!</p>
+          <p className="text-muted-foreground text-left font-bold">We hate filling out long forms too, but this gives us the best opportunity to help create your most memorable Christmas yet!</p>
         </div>
         
         <Card className="shadow-xl">
