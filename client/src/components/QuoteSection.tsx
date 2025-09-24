@@ -263,7 +263,7 @@ Reference gallery for inspiration:
 
               <div className="bg-muted/50 p-4 rounded-lg">
                 <p className="text-sm text-muted-foreground">
-                  <strong className="text-foreground">What happens next?</strong> You will receive a confirmation message shortly after completion of this form and we will get to work on your design. We can usually have this done within 1-3 hours but we guarantee we will have your proposal for you within 24 hours.
+                  <strong className="text-foreground">What happens next?</strong> Once you submit this form, our design team will create a personalized proposal featuring a digital rendering of your illuminated home. You'll receive this within 24 hours, with absolutely no obligation to proceed. We believe you'll love what you see.
                 </p>
               </div>
               
