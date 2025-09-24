@@ -102,7 +102,7 @@ export default function ServicesSection({ className = "" }: ServicesSectionProps
   ];
 
   return (
-    <section id="services" className={`py-16 bg-accent ${className}`}>
+    <section id="services" className={`py-20 md:py-24 bg-accent ${className}`}>
       <div className="container mx-auto px-6">
         <h2 className="text-center text-3xl md:text-4xl font-serif font-bold text-foreground mb-12">
           Complete Holiday Transformation Services

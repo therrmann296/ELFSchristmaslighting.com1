@@ -39,7 +39,7 @@ export default function ReviewsSection({ className = "" }: ReviewsSectionProps) 
   ];
 
   return (
-    <section id="reviews" className={`py-10 bg-secondary text-secondary-foreground ${className}`}>
+    <section id="reviews" className={`py-16 md:py-20 bg-secondary text-secondary-foreground ${className}`}>
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {reviews.map((review, index) => (

@@ -6,7 +6,7 @@ interface MobileHeroSupportProps {
 
 export default function MobileHeroSupport({ className = "" }: MobileHeroSupportProps) {
   return (
-    <section className={`lg:hidden py-8 bg-background ${className}`}>
+    <section className={`lg:hidden py-12 md:py-16 bg-background ${className}`} data-testid="section-mobile-hero-support">
       <div className="container mx-auto px-6">
         {/* House Image for Mobile */}
         <div className="relative flex justify-center mb-8">

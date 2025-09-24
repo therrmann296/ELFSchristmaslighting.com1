@@ -142,7 +142,7 @@ export default function GallerySection({ className = "" }: GallerySectionProps) 
   };
 
   return (
-    <section id="gallery" className={`py-16 bg-background ${className}`}>
+    <section id="gallery" className={`py-20 md:py-24 bg-background ${className}`}>
       <div className="container mx-auto px-6">
         <h2 className="text-center text-3xl md:text-4xl font-serif font-bold text-foreground mb-8">Gallery</h2>
         
