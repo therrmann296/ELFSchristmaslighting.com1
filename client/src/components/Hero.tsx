@@ -26,7 +26,7 @@ export default function Hero({ className = "" }: HeroProps) {
         <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-9 items-center min-h-[75vh]">
           <div className="space-y-4 text-white">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold leading-tight">
-              Seattle's Most Magical Christmas Light Displays, Made Effortless
+              Bellevue's Premier Christmas Light Installation Service
             </h1>
             <p className="text-lg opacity-90">
               E.L.F. Christmas Lighting provides premier, all-inclusive service. From custom design to post-season storage, we handle everything.
