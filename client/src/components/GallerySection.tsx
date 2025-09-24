@@ -7,7 +7,7 @@ import { useState, useEffect } from "react";
 import professionalDisplay from "@assets/generated_images/Professional_Christmas_light_display_e982e1d1.png";
 import bigHouse from "@assets/Galley/Houses/big house photo.png";
 import newHouse from "@assets/House2_1758492107668.jpg";
-import garlandExample from "@assets/Galley/Garland/garland example.png";
+import garlandExample from "@assets/front house and garland_1758752758179.png";
 import newGarland from "@assets/garland_1758492172617.jpeg";
 import garland3 from "@assets/garland3_1758492663477.jpg";
 import treeWrap from "@assets/Galley/Trees/Tree wrap.jpeg";
