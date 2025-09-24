@@ -35,7 +35,7 @@ export default function Hero({ className = "" }: HeroProps) {
             <div className="flex flex-col items-center md:items-start gap-2">
               <Button 
                 onClick={scrollToQuote}
-                className="bg-primary text-primary-foreground hover:bg-primary/90 py-4 text-base md:py-3 md:text-base font-semibold w-full md:w-auto md:px-8"
+                className="bg-primary text-primary-foreground hover-elevate active-elevate-2 py-5 text-lg md:py-4 md:text-lg font-semibold w-full md:w-auto md:px-10 shadow-lg transition-all duration-200 transform hover:scale-[1.02] border border-primary-border"
                 data-testid="button-hero-quote"
               >
                 See Your Home's Potential
