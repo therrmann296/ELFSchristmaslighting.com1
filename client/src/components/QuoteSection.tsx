@@ -218,9 +218,9 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
                         <SelectValue placeholder="How should we contact you?" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="phone">Phone</SelectItem>
-                        <SelectItem value="email">Email</SelectItem>
                         <SelectItem value="text">Text Message</SelectItem>
+                        <SelectItem value="email">Email</SelectItem>
+                        <SelectItem value="phone">Phone</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
