@@ -73,7 +73,7 @@ export default function Header({ className = "" }: HeaderProps) {
               className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 px-4 py-2 text-sm md:px-6 md:py-3 md:text-base font-medium"
               data-testid="button-quote-header"
             >
-              Get Free Quote
+              Request Your Quote
             </Button>
           </nav>
           
