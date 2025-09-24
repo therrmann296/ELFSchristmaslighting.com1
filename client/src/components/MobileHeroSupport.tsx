@@ -27,7 +27,7 @@ export default function MobileHeroSupport({ className = "" }: MobileHeroSupportP
         </div>
 
         {/* Testimonial for Mobile */}
-        <div className="mb-8 rounded-xl bg-gradient-to-r from-red-50 to-green-50 dark:from-red-950/20 dark:to-green-950/20 p-6 border border-red-200/50 dark:border-red-800/50">
+        <div className="mb-8 rounded-xl bg-gradient-to-r from-red-50 to-green-50 dark:from-red-950/20 dark:to-green-950/20 p-6 border border-red-200/50 dark:border-red-800/50" data-testid="testimonial-mobile">
           <p className="italic text-sm mb-4 text-foreground">
             "Last year I spent an entire weekend trying to put lights, almost fell off the roof, and still wasn't happy with my lights. This year we used ELF Christmas lighting and we could not be more pleased with the custom design and flawless installation. I went to work like usual and came home to my house completely ready for the holiday. Worth every penny!"
           </p>
