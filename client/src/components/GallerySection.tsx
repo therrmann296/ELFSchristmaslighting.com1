@@ -13,6 +13,9 @@ import garland3 from "@assets/garland3_1758492663477.jpg";
 import treeWrap from "@assets/Galley/Trees/Tree wrap.jpeg";
 import trees1 from "@assets/Trees_1758492145047.png";
 import trees2 from "@assets/Trees2_1758492147133.jpeg";
+import niceHouse3 from "@assets/Nice house 3_1758752902218.png";
+import niceHouse4 from "@assets/Nice huse 4_1758752914270.png";
+import niceHouseGarland from "@assets/Nice house with garland_1758752928894.png";
 
 interface GallerySectionProps {
   className?: string;
@@ -78,6 +81,21 @@ export default function GallerySection({ className = "" }: GallerySectionProps) 
           src: newHouse,
           alt: "Modern home with professional Christmas lighting display",
           title: "Modern Home Display"
+        },
+        {
+          src: niceHouse3,
+          alt: "Beautiful Victorian-style home with comprehensive Christmas lighting",
+          title: "Victorian Christmas Display"
+        },
+        {
+          src: niceHouse4,
+          alt: "Luxury brick home with colorful Christmas light display",
+          title: "Colorful Luxury Display"
+        },
+        {
+          src: niceHouseGarland,
+          alt: "Elegant home with Christmas lights and garland decoration",
+          title: "Elegant Garland Display"
         }
       ]
     },
