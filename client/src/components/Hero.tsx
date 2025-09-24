@@ -40,7 +40,7 @@ export default function Hero({ className = "" }: HeroProps) {
               >
                 See Your Home's Potential
               </Button>
-              <p className="text-xs opacity-70 text-white">30 second form - No Obligation - No Scamy Marketing</p>
+              <p className="text-xs opacity-70 text-white">30 second form - No Obligation </p>
             </div>
           </div>
           
