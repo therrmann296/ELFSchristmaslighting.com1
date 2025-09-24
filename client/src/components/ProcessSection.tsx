@@ -46,6 +46,28 @@ const ProcessStep = ({ step, title, subtitle, description }: {
   </motion.div>
 );
 
+// Container variants for staggered children animations
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.2,
+      delayChildren: 0.3
+    }
+  }
+};
+
+// Header animation variant
+const headerVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { 
+    opacity: 1, 
+    y: 0,
+    transition: { duration: 0.5, ease: "easeOut" }
+  }
+};
+
 export default function ProcessSection({ className = "" }: ProcessSectionProps) {
   const steps = [
     {
@@ -77,11 +99,23 @@ export default function ProcessSection({ className = "" }: ProcessSectionProps) 
   return (
     <section id="process" className="py-20 md:py-24 bg-[#0b321a] text-[#e8ebe9]">
       <div className="container mx-auto px-6">
-        <h2 className="text-center text-3xl md:text-4xl font-serif font-bold mb-8 text-[#ffffff]">
+        <motion.h2 
+          variants={headerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          className="text-center text-3xl md:text-4xl font-serif font-bold mb-8 text-[#ffffff]"
+        >
           Your Effortless Path to Holiday Brilliance
-        </h2>
+        </motion.h2>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+        >
           {steps.map((step) => (
             <ProcessStep
               key={step.step}
@@ -91,7 +125,7 @@ export default function ProcessSection({ className = "" }: ProcessSectionProps) 
               description={step.description}
             />
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
