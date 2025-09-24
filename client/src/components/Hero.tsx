@@ -44,20 +44,41 @@ export default function Hero({ className = "" }: HeroProps) {
             </div>
           </div>
           
-          {/* House image - hidden on mobile, shown on desktop */}
-          <div className="hidden lg:flex relative justify-center lg:justify-end">
-            <div className="relative max-w-2xl w-2/3">
-              <div className="relative bg-white p-2 rounded-xl shadow-2xl transform hover:scale-105 transition-transform duration-300">
+          {/* House image - partial view on mobile, full view on desktop */}
+          <div className="relative">
+            {/* Mobile partial image preview */}
+            <div className="lg:hidden mt-4">
+              <div className="relative h-40 overflow-hidden bg-white rounded-xl shadow-lg">
                 <img 
                   src={houseImage} 
                   alt="Beautiful Christmas light display on house by ELF Christmas Lighting"
-                  className="w-full h-auto rounded-lg"
+                  className="w-full h-full object-cover object-bottom rounded-lg"
                   loading="eager"
                   decoding="async"
                   width="800"
                   height="600"
-                  data-testid="img-hero-house"
+                  data-testid="img-hero-house-mobile"
                 />
+                {/* Subtle fade at top to indicate more content */}
+                <div className="absolute top-0 left-0 right-0 h-8 bg-gradient-to-b from-white/30 to-transparent"></div>
+              </div>
+            </div>
+            
+            {/* Desktop full image */}
+            <div className="hidden lg:flex relative justify-center lg:justify-end">
+              <div className="relative max-w-2xl w-2/3">
+                <div className="relative bg-white p-2 rounded-xl shadow-2xl transform hover:scale-105 transition-transform duration-300">
+                  <img 
+                    src={houseImage} 
+                    alt="Beautiful Christmas light display on house by ELF Christmas Lighting"
+                    className="w-full h-auto rounded-lg"
+                    loading="eager"
+                    decoding="async"
+                    width="800"
+                    height="600"
+                    data-testid="img-hero-house"
+                  />
+                </div>
               </div>
             </div>
           </div>
