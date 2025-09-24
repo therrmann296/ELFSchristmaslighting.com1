@@ -59,7 +59,7 @@ export default function Header({ className = "" }: HeaderProps) {
               className="text-primary-foreground/95 hover:text-primary-foreground hover:underline"
               data-testid="link-reviews"
             >
-              Reviews
+              Testimonials
             </button>
             <button 
               onClick={() => window.open('tel:14252246362')}
@@ -118,7 +118,7 @@ export default function Header({ className = "" }: HeaderProps) {
                   className="text-left py-2 px-4 text-primary-foreground/95 hover:text-primary-foreground hover:bg-primary-foreground/10 transition-all duration-200"
                   data-testid="mobile-link-reviews"
                 >
-                  Reviews
+                  Testimonials
                 </button>
                 <button 
                   onClick={() => scrollToSection('faq')} 
