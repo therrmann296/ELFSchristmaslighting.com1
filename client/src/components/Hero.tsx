@@ -52,7 +52,7 @@ export default function Hero({ className = "" }: HeroProps) {
               className="bg-primary text-primary-foreground hover:bg-primary/90 px-6 py-4 text-base md:px-8 md:py-5 md:text-lg font-semibold"
               data-testid="button-hero-quote"
             >
-              Request Your Quote
+              Start Your Holiday Magic
             </Button>
             
             <div className="mt-6 rounded-xl bg-white/10 p-4 backdrop-blur-sm border border-white/25">
