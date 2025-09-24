@@ -37,7 +37,7 @@ export default function Hero({ className = "" }: HeroProps) {
               className="bg-primary text-primary-foreground hover:bg-primary/90 px-6 py-4 text-base md:px-8 md:py-5 md:text-lg font-semibold"
               data-testid="button-hero-quote"
             >
-              Start Your Holiday Magic
+              Request Your No Obligation Quote
             </Button>
           </div>
           
