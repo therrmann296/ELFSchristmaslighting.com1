@@ -32,7 +32,7 @@ export default function Hero({ className = "" }: HeroProps) {
             </p>
             
             {/* Feature badges - hidden on mobile, shown on desktop */}
-            <div className="hidden lg:flex flex-col space-y-4 py-4 md:py-6">
+            <div className="hidden lg:grid grid-cols-2 gap-4 py-4 md:py-6">
               <div className="flex items-start gap-2">
                 <span>🛡️</span>
                 <div>
@@ -52,6 +52,13 @@ export default function Hero({ className = "" }: HeroProps) {
                 <div>
                   <div className="font-semibold">Commercial-Grade LED Brilliance</div>
                   <div className="text-sm opacity-80">Professional quality that outshines the rest</div>
+                </div>
+              </div>
+              <div className="flex items-start gap-2">
+                <span>✅</span>
+                <div>
+                  <div className="font-semibold">100% Satisfaction Guarantee</div>
+                  <div className="text-sm opacity-80">Your complete happiness is our promise</div>
                 </div>
               </div>
             </div>
