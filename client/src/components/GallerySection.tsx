@@ -68,6 +68,11 @@ export default function GallerySection({ className = "" }: GallerySectionProps) 
       description: "Complete residential Christmas lighting transformations",
       images: [
         {
+          src: niceHouseGarland,
+          alt: "Elegant home with Christmas lights and garland decoration",
+          title: "Elegant Garland Display"
+        },
+        {
           src: professionalDisplay,
           alt: "Professional Christmas light display on residential home",
           title: "Professional Display"
@@ -91,11 +96,6 @@ export default function GallerySection({ className = "" }: GallerySectionProps) 
           src: niceHouse4,
           alt: "Luxury brick home with colorful Christmas light display",
           title: "Colorful Luxury Display"
-        },
-        {
-          src: niceHouseGarland,
-          alt: "Elegant home with Christmas lights and garland decoration",
-          title: "Elegant Garland Display"
         }
       ]
     },
