@@ -119,7 +119,7 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
     <section id="quote" className={`py-16 bg-background ${className}`}>
       <div className="container mx-auto px-6">
         <div className="text-center mb-8">
-          <p className="text-muted-foreground text-left">We hate filling out forms too, but this gives us the best opportunity to help create your most memorable Christmas yet!</p>
+          <p className="text-muted-foreground text-left font-bold">We hate filling out forms too, but this gives us the best opportunity to help create your most memorable Christmas yet!</p>
         </div>
         
         <Card className="shadow-xl">
