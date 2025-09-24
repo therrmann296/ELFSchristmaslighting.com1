@@ -239,7 +239,7 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
           {/* Left Column - ELF Animation */}
           <div className="flex flex-col">
             <h3 className="text-2xl md:text-3xl font-serif font-bold text-foreground mb-6">
-              <div className="text-center md:text-left">WE however are Santa's premier Christmas Decoration agency in the North Pole</div>
+              <div className="text-center md:text-left">The E.L.F. is Santa's only offical Christmas Lighting agency in the North Pole</div>
             </h3>
             <div className="space-y-8 flex-grow flex flex-col justify-start">
               {elfData.map((elf, index) => (
