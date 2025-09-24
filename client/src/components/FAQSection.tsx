@@ -29,7 +29,7 @@ export default function FAQSection({ className = "" }: FAQSectionProps) {
     },
     {
       question: "Are you licensed and insured?",
-      answer: "Absolutely! E.L.F. Christmas Lighting is fully licensed, bonded, and insured. Our team members are trained professionals who prioritize safety in every installation."
+      answer: "Absolutely! E.L.F. Christmas Lighting is fully licensed and insured. Our team members are trained professionals who prioritize safety in every installation."
     },
     {
       question: "Can I keep the same design next year?",
