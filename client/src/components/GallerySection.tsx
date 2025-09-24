@@ -4,7 +4,7 @@ import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { useState, useEffect } from "react";
 
 // Gallery assets
-import professionalDisplay from "@assets/generated_images/Professional_Christmas_light_display_e982e1d1.png";
+import professionalDisplay from "@assets/nice house 2 _1758752852926.png";
 import bigHouse from "@assets/Galley/Houses/big house photo.png";
 import newHouse from "@assets/House2_1758492107668.jpg";
 import garlandExample from "@assets/front house and garland_1758752758179.png";
