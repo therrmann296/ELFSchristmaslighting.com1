@@ -257,7 +257,7 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
           {/* Right Column - Why Choose Us */}
           <div className="flex flex-col">
             <h3 className="text-2xl md:text-3xl font-serif font-bold text-foreground mb-6">
-              <div className="text-center md:text-left">Why Choose Us</div>
+              <div className="text-center md:text-left">The E.L.F. Difference</div>
             </h3>
             <div className="flex-grow flex flex-col justify-start">
               <p className="text-lg text-foreground/90 leading-relaxed">
