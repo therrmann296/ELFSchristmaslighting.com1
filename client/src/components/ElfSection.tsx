@@ -36,7 +36,7 @@ const SnowflakeAnimation = () => {
             opacity: 1;
           }
           100% {
-            transform: translateY(calc(100vh + 100px)) translateX(100px) rotate(360deg);
+            transform: translateY(calc(200vh + 200px)) translateX(100px) rotate(360deg);
             opacity: 0;
           }
         }
