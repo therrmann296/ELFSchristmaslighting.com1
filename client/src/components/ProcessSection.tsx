@@ -4,9 +4,10 @@ interface ProcessSectionProps {
   className?: string;
 }
 
-const ProcessStep = ({ step, title, description }: { 
+const ProcessStep = ({ step, title, subtitle, description }: { 
   step: number; 
   title: string; 
+  subtitle: string;
   description: string; 
 }) => (
   <Card className="text-center hover-elevate">
@@ -14,7 +15,8 @@ const ProcessStep = ({ step, title, description }: {
       <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground text-lg font-bold">
         {step}
       </div>
-      <h3 className="mb-3 text-lg font-semibold">{title}</h3>
+      <h3 className="mb-2 text-lg font-semibold">{title}</h3>
+      <h4 className="mb-3 text-base font-medium text-primary">{subtitle}</h4>
       <p className="text-muted-foreground text-sm leading-relaxed">{description}</p>
     </CardContent>
   </Card>
@@ -24,23 +26,27 @@ export default function ProcessSection({ className = "" }: ProcessSectionProps) 
   const steps = [
     {
       step: 1,
-      title: "Get Your Custom Design",
-      description: "You tell us your vision (or we create one for you!), and we provide a free, no-obligation quote with a digital mockup of your home."
+      title: "Personalized Design Consultation",
+      subtitle: "We Create Your Vision",
+      description: "Share your dreams (or let us inspire you) during a complimentary consultation. Within 24 hours, receive a detailed proposal with a digital rendering of your transformed home—no obligation, no pressure."
     },
     {
       step: 2,
-      title: "The Elves Arrive", 
-      description: "Our team arrives on schedule to bring your design to life with meticulous care"
+      title: "Professional Installation",
+      subtitle: "Our Experts Bring Magic to Life",
+      description: "Our licensed, insured team arrives on schedule with everything needed. Using commercial-grade LEDs and time-tested techniques, we create a display that will shine brilliantly all season long."
     },
     {
       step: 3,
-      title: "Enjoy a Flawless Season",
-      description: "We guarantee your lights will shine brightly all season long. If a bulb goes out, we'll be there to fix it, free of charge."
+      title: "Worry-Free Season",
+      subtitle: "Enjoy While We Monitor",
+      description: "Your only job? Enjoy the compliments. We handle everything else—including free bulb replacements and adjustments if anything needs attention."
     },
     {
       step: 4,
-      title: "Seamless Takedown & Storage",
-      description: "After the holidays, we carefully take down, label, and store your lights in our secure facility, ready for next year."
+      title: "Seamless Removal & Storage",
+      subtitle: "We'll Handle Next Year Too",
+      description: "After the holidays, we carefully remove, label, and store your entire display in our secure facility. Same beautiful design ready for next season—or create something new!"
     }
   ];
 
@@ -48,7 +54,7 @@ export default function ProcessSection({ className = "" }: ProcessSectionProps) 
     <section id="process" className="py-16 bg-[#0b321a] text-[#e8ebe9]">
       <div className="container mx-auto px-6">
         <h2 className="text-center text-3xl md:text-4xl font-serif font-bold mb-8 text-[#ffffff]">
-          Our Process For Your Hassle-Free and Ladder-Free Holiday
+          Your Effortless Path to Holiday Brilliance
         </h2>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -57,6 +63,7 @@ export default function ProcessSection({ className = "" }: ProcessSectionProps) 
               key={step.step}
               step={step.step}
               title={step.title}
+              subtitle={step.subtitle}
               description={step.description}
             />
           ))}
