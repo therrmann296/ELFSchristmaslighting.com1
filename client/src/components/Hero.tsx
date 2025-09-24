@@ -31,37 +31,6 @@ export default function Hero({ className = "" }: HeroProps) {
               From breathtaking custom designs to complete seasonal care, we transform your home into a holiday masterpiece—without you lifting a finger.
             </p>
             
-            {/* Feature badges - hidden on mobile, shown on desktop */}
-            <div className="hidden lg:grid grid-cols-2 gap-4 py-4 md:py-6">
-              <div className="flex items-start gap-2">
-                <span>🛡️</span>
-                <div>
-                  <div className="font-semibold">Fully Licensed & Insured</div>
-                  <div className="text-sm opacity-80">Protected peace of mind</div>
-                </div>
-              </div>
-              <div className="flex items-start gap-2">
-                <span>⭐</span>
-                <div>
-                  <div className="font-semibold">5-Star White Glove Service</div>
-                  <div className="text-sm opacity-80">Concierge-level care from start to finish</div>
-                </div>
-              </div>
-              <div className="flex items-start gap-2">
-                <span>💡</span>
-                <div>
-                  <div className="font-semibold">Commercial-Grade LED Brilliance</div>
-                  <div className="text-sm opacity-80">Professional quality that outshines the rest</div>
-                </div>
-              </div>
-              <div className="flex items-start gap-2">
-                <span>✅</span>
-                <div>
-                  <div className="font-semibold">100% Satisfaction Guarantee</div>
-                  <div className="text-sm opacity-80">Your complete happiness is our promise</div>
-                </div>
-              </div>
-            </div>
             
             <Button 
               onClick={scrollToQuote}

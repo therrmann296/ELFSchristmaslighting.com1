@@ -260,9 +260,41 @@ export default function ElfSection({ className = "" }: ElfSectionProps) {
               <div className="text-center md:text-left">The E.L.F. Difference</div>
             </h3>
             <div className="flex-grow flex flex-col justify-start">
-              <p className="text-lg text-foreground/90 leading-relaxed">
+              <p className="text-lg text-foreground/90 leading-relaxed mb-8">
                 We aren't just some pressure washing or landscape company doing off season work. We are a Christmas lighting installation company first and foremost and that is the ONLY thing we do. This means that when you hire E.L.F. you hire specialists that have one job and that is to provide you with a christmas lighting experience so special that somehow you'll actually look forward to the darker days of the PNW summer.
               </p>
+              
+              {/* Feature badges */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="flex items-start gap-2">
+                  <span className="text-xl">🛡️</span>
+                  <div>
+                    <div className="font-semibold text-foreground">Fully Licensed & Insured</div>
+                    <div className="text-sm text-foreground/70">Protected peace of mind</div>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="text-xl">⭐</span>
+                  <div>
+                    <div className="font-semibold text-foreground">5-Star White Glove Service</div>
+                    <div className="text-sm text-foreground/70">Concierge-level care from start to finish</div>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="text-xl">💡</span>
+                  <div>
+                    <div className="font-semibold text-foreground">Commercial-Grade LED Brilliance</div>
+                    <div className="text-sm text-foreground/70">Professional quality that outshines the rest</div>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="text-xl">✅</span>
+                  <div>
+                    <div className="font-semibold text-foreground">100% Satisfaction Guarantee</div>
+                    <div className="text-sm text-foreground/70">Your complete happiness is our promise</div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
