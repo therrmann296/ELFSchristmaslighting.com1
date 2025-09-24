@@ -5,35 +5,43 @@ interface ProcessSectionProps {
   className?: string;
 }
 
-// Animation variants for smooth scroll-triggered effects
-const cardVariants = {
-  hidden: { 
-    opacity: 0, 
-    y: 24,
-    scale: 0.96
-  },
-  visible: { 
-    opacity: 1, 
-    y: 0, 
-    scale: 1,
-    transition: { 
-      duration: 0.6,
-      ease: "easeOut"
-    }
-  }
-};
-
-const ProcessStep = ({ step, title, subtitle, description, variants }: { 
+const ProcessStep = ({ step, title, subtitle, description, shouldReduceMotion }: { 
   step: number; 
   title: string; 
   subtitle: string;
   description: string;
-  variants: any;
-}) => (
-  <motion.div
-    variants={variants}
-    className="text-center"
-  >
+  shouldReduceMotion: boolean;
+}) => {
+  // Individual animation variants for each step
+  const stepVariants = shouldReduceMotion ? {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { duration: 0.3 } }
+  } : {
+    hidden: { 
+      opacity: 0, 
+      y: 24,
+      scale: 0.96
+    },
+    visible: { 
+      opacity: 1, 
+      y: 0, 
+      scale: 1,
+      transition: { 
+        duration: 0.6,
+        ease: "easeOut",
+        delay: (step - 1) * 0.1 // Slight stagger based on step number
+      }
+    }
+  };
+
+  return (
+    <motion.div
+      variants={stepVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ amount: 0.3 }} // Removed once: true for reversible animations
+      className="text-center"
+    >
     <Card className="hover-elevate">
       <CardContent className="p-6">
         <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground text-lg font-bold">
@@ -44,20 +52,10 @@ const ProcessStep = ({ step, title, subtitle, description, variants }: {
         <p className="text-muted-foreground text-sm leading-relaxed">{description}</p>
       </CardContent>
     </Card>
-  </motion.div>
-);
-
-// Container variants for staggered children animations
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.15
-    }
-  }
+    </motion.div>
+  );
 };
+
 
 // Header animation variant
 const headerVariants = {
@@ -70,22 +68,12 @@ const headerVariants = {
 };
 
 export default function ProcessSection({ className = "" }: ProcessSectionProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useReducedMotion() ?? false;
   
-  // Create reduced motion variants that respect user preferences
-  const getCardVariants = () => shouldReduceMotion ? {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { duration: 0.2 } }
-  } : cardVariants;
-  
-  const getContainerVariants = () => shouldReduceMotion ? {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.05 } }
-  } : containerVariants;
-  
+  // Create reduced motion variants for header
   const getHeaderVariants = () => shouldReduceMotion ? {
     hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { duration: 0.2 } }
+    visible: { opacity: 1, transition: { duration: 0.3 } }
   } : headerVariants;
 
   const steps = [
@@ -122,19 +110,13 @@ export default function ProcessSection({ className = "" }: ProcessSectionProps) 
           variants={getHeaderVariants()}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ amount: 0.3 }}
           className="text-center text-3xl md:text-4xl font-serif font-bold mb-8 text-[#ffffff]"
         >
           Your Effortless Path to Holiday Brilliance
         </motion.h2>
         
-        <motion.div 
-          variants={getContainerVariants()}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
-        >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {steps.map((step) => (
             <ProcessStep
               key={step.step}
@@ -142,10 +124,10 @@ export default function ProcessSection({ className = "" }: ProcessSectionProps) 
               title={step.title}
               subtitle={step.subtitle}
               description={step.description}
-              variants={getCardVariants()}
+              shouldReduceMotion={shouldReduceMotion}
             />
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
