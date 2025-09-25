@@ -5,7 +5,8 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { CheckCircle2 } from "lucide-react";
 
 interface QuoteSectionProps {
   className?: string;
@@ -25,7 +26,14 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
   });
   
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [stage1Complete, setStage1Complete] = useState(false);
   const { toast } = useToast();
+
+  // Check if Stage 1 is complete
+  useEffect(() => {
+    const isComplete = formData.name && formData.email && formData.address && formData.budget;
+    setStage1Complete(!!isComplete);
+  }, [formData.name, formData.email, formData.address, formData.budget]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -115,6 +123,14 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
     setFormData(prev => ({ ...prev, photo: file }));
   };
 
+  // Budget options with radio card design - values match backend schema
+  const budgetOptions = [
+    { value: "1000-2000", title: "$1,250-1,500", subtitle: "Essential highlights" },
+    { value: "2000-3000", title: "$1,500-2,000", subtitle: "Roofline & features" },
+    { value: "3000-5000", title: "$2,000-2,500", subtitle: "Complete transformation" },
+    { value: "5000+", title: "$2,500+", subtitle: "Premium estate package" }
+  ];
+
   return (
     <section id="quote" className={`py-20 md:py-24 bg-background ${className}`}>
       <div className="container mx-auto px-6">
@@ -127,10 +143,16 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
         
         <Card className="shadow-xl">
           <CardContent className="p-8">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {/* Left Column */}
-                <div className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-8">
+              
+              {/* Stage 1: Quick Qualification */}
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-semibold text-foreground mb-2">Quick Qualification</h3>
+                  <p className="text-sm text-muted-foreground">Just a few basics to get started</p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <Label htmlFor="name">Name *</Label>
                     <Input
@@ -145,63 +167,6 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
                   </div>
 
                   <div>
-                    <Label htmlFor="phone">Phone *</Label>
-                    <Input
-                      id="phone"
-                      type="tel"
-                      value={formData.phone}
-                      onChange={(e) => handleInputChange('phone', e.target.value)}
-                      placeholder="(425) 555-0123"
-                      required
-                      data-testid="input-phone"
-                    />
-                  </div>
-
-                  <div>
-                    <Label htmlFor="address">Property Address *</Label>
-                    <Input
-                      id="address"
-                      type="text"
-                      value={formData.address}
-                      onChange={(e) => handleInputChange('address', e.target.value)}
-                      placeholder="123 Main St, Seattle, WA 98101"
-                      required
-                      data-testid="input-address"
-                    />
-                  </div>
-
-                  <div>
-                    <Label htmlFor="hearAbout">How did you hear about us? *</Label>
-                    <Select value={formData.hearAbout} onValueChange={(value) => handleInputChange('hearAbout', value)} required>
-                      <SelectTrigger data-testid="select-hear-about">
-                        <SelectValue placeholder="Select source" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="rock-flyer">Rock Flyer</SelectItem>
-                        <SelectItem value="yard-sign">Yard Sign</SelectItem>
-                        <SelectItem value="referral">Family/Friend</SelectItem>
-                        <SelectItem value="google">Google Search</SelectItem>
-                        <SelectItem value="facebook">Facebook</SelectItem>
-                        <SelectItem value="other">Other</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  <div>
-                    <Label htmlFor="photo">Upload a Photo of Your House (optional)</Label>
-                    <Input
-                      id="photo"
-                      type="file"
-                      accept="image/*"
-                      onChange={handlePhotoUpload}
-                      data-testid="input-photo"
-                    />
-                  </div>
-                </div>
-
-                {/* Right Column */}
-                <div className="space-y-6">
-                  <div>
                     <Label htmlFor="email">Email *</Label>
                     <Input
                       id="email"
@@ -213,44 +178,117 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
                       data-testid="input-email"
                     />
                   </div>
+                </div>
 
-                  <div>
-                    <Label htmlFor="contactMethod">Preferred Contact Method *</Label>
-                    <Select value={formData.contactMethod} onValueChange={(value) => handleInputChange('contactMethod', value)} required>
-                      <SelectTrigger data-testid="select-contact-method">
-                        <SelectValue placeholder="How should we contact you?" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="text">Text Message</SelectItem>
-                        <SelectItem value="email">Email</SelectItem>
-                        <SelectItem value="phone">Phone</SelectItem>
-                      </SelectContent>
-                    </Select>
+                <div>
+                  <Label htmlFor="address">Property Address *</Label>
+                  <Input
+                    id="address"
+                    type="text"
+                    value={formData.address}
+                    onChange={(e) => handleInputChange('address', e.target.value)}
+                    placeholder="123 Main St, Seattle, WA 98101"
+                    required
+                    data-testid="input-address"
+                  />
+                </div>
+
+                {/* Budget Selection - Radio Cards */}
+                <div className="space-y-4">
+                  <Label className="text-base font-medium">Budget Range *</Label>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {budgetOptions.map((option) => (
+                      <div
+                        key={option.value}
+                        className={`relative p-4 border-2 rounded-lg cursor-pointer transition-all hover-elevate ${
+                          formData.budget === option.value
+                            ? 'border-primary bg-primary/5 shadow-md'
+                            : 'border-input hover:border-primary/50'
+                        }`}
+                        onClick={() => handleInputChange('budget', option.value)}
+                        data-testid={`budget-option-${option.value}`}
+                      >
+                        <div className="flex items-center space-x-3">
+                          <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
+                            formData.budget === option.value
+                              ? 'border-primary bg-primary'
+                              : 'border-input'
+                          }`}>
+                            {formData.budget === option.value && (
+                              <div className="w-2 h-2 rounded-full bg-white"></div>
+                            )}
+                          </div>
+                          <div>
+                            <div className="font-semibold text-foreground">{option.title}</div>
+                            <div className="text-sm text-muted-foreground">{option.subtitle}</div>
+                          </div>
+                        </div>
+                        <input
+                          type="radio"
+                          name="budget"
+                          value={option.value}
+                          checked={formData.budget === option.value}
+                          onChange={(e) => handleInputChange('budget', e.target.value)}
+                          className="sr-only"
+                        />
+                      </div>
+                    ))}
                   </div>
+                  <p className="text-xs text-muted-foreground">
+                    * Professional Christmas Lighting is an investment in making your holiday truly special. Our services start at $1250 minimum
+                  </p>
+                </div>
+              </div>
 
-                  <div>
-                    <Label htmlFor="budget">Project Budget *</Label>
-                    <Select value={formData.budget} onValueChange={(value) => handleInputChange('budget', value)} required>
-                      <SelectTrigger data-testid="select-budget">
-                        <SelectValue placeholder="Our packages start at $1000" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="1000-2000">$1,000 - $2,000</SelectItem>
-                        <SelectItem value="2000-3000">$2,000 - $3,000</SelectItem>
-                        <SelectItem value="3000-5000">$3,000 - $5,000</SelectItem>
-                        <SelectItem value="5000+">$5,000+</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
+              {/* Stage 2: Perfect Your Vision - Only shown when Stage 1 is complete */}
+              {stage1Complete && (
+                <div className="space-y-6 transition-all duration-500 ease-in-out">
+                  <div className="border-t pt-8">
+                    <div className="text-center mb-6">
+                      <div className="flex items-center justify-center mb-2">
+                        <CheckCircle2 className="w-6 h-6 text-green-600 mr-2" />
+                        <h3 className="text-xl font-semibold text-foreground">Perfect Your Vision</h3>
+                      </div>
+                      <p className="text-sm text-muted-foreground">Help us create your dream display</p>
+                    </div>
 
-                  <div>
-                    <Label htmlFor="ideas">Ideas & Preferences (Optional)</Label>
-                    <Textarea
-                      id="ideas"
-                      rows={8}
-                      value={formData.ideas}
-                      onChange={(e) => handleInputChange('ideas', e.target.value)}
-                      placeholder="Let us design the entire display for you or tell us about any specific ideas you have already. We would LOVE to incorporate any preferences you may have or create something completely custom.
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <Label htmlFor="phone">Phone *</Label>
+                        <Input
+                          id="phone"
+                          type="tel"
+                          value={formData.phone}
+                          onChange={(e) => handleInputChange('phone', e.target.value)}
+                          placeholder="(425) 555-0123"
+                          required
+                          data-testid="input-phone"
+                        />
+                      </div>
+
+                      <div>
+                        <Label htmlFor="contactMethod">Best way to contact you *</Label>
+                        <Select value={formData.contactMethod} onValueChange={(value) => handleInputChange('contactMethod', value)} required>
+                          <SelectTrigger data-testid="select-contact-method">
+                            <SelectValue placeholder="How should we contact you?" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="text">Text message</SelectItem>
+                            <SelectItem value="email">Email</SelectItem>
+                            <SelectItem value="phone">Phone</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <Label htmlFor="ideas">Vision/preferences (Optional)</Label>
+                      <Textarea
+                        id="ideas"
+                        rows={6}
+                        value={formData.ideas}
+                        onChange={(e) => handleInputChange('ideas', e.target.value)}
+                        placeholder="Let us design the entire display for you or tell us about any specific ideas you have already. We would LOVE to incorporate any preferences you may have or create something completely custom.
 
 Reference gallery for inspiration:
 • Roof lighting - gutter lining, ridge lining, dormer lining and more
@@ -258,26 +296,63 @@ Reference gallery for inspiration:
 • Garland - great for columns and over walkways
 • Wreaths/ribbons - great for doors, windows, peaks
 • Tree wrapping"
-                      data-testid="textarea-ideas"
-                    />
+                        data-testid="textarea-ideas"
+                      />
+                    </div>
+
+                    <div>
+                      <Label htmlFor="photo">Upload a Photo of Your Home (optional)</Label>
+                      <Input
+                        id="photo"
+                        type="file"
+                        accept="image/*"
+                        onChange={handlePhotoUpload}
+                        data-testid="input-photo"
+                      />
+                    </div>
+
+                    <div>
+                      <Label htmlFor="hearAbout">How did you hear about us? *</Label>
+                      <Select value={formData.hearAbout} onValueChange={(value) => handleInputChange('hearAbout', value)} required>
+                        <SelectTrigger data-testid="select-hear-about">
+                          <SelectValue placeholder="Select source" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="rock-flyer">Rock Flyer</SelectItem>
+                          <SelectItem value="yard-sign">Yard Sign</SelectItem>
+                          <SelectItem value="referral">Family/Friend</SelectItem>
+                          <SelectItem value="google">Google Search</SelectItem>
+                          <SelectItem value="facebook">Facebook</SelectItem>
+                          <SelectItem value="other">Other</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
 
-              <div className="bg-muted/50 p-4 rounded-lg">
-                <p className="text-sm text-muted-foreground">
-                  <strong className="text-foreground">What happens next?</strong> Once you submit this form, our design team will create a personalized proposal featuring a digital rendering of your illuminated home. You'll receive this within 24 hours, with absolutely no obligation to proceed. We believe you'll love what you see.
-                </p>
-              </div>
-              
-              <Button 
-                type="submit" 
-                disabled={isSubmitting}
-                className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-4 text-base md:py-5 md:text-lg"
-                data-testid="button-submit-quote"
-              >
-                {isSubmitting ? 'Submitting...' : 'Submit'}
-              </Button>
+              {/* Trust element and submit - only shown when Stage 1 is complete */}
+              {stage1Complete && (
+                <>
+                  <div className="bg-muted/50 p-4 rounded-lg">
+                    <p className="text-sm text-muted-foreground">
+                      <strong className="text-foreground">What happens next?</strong> Once you submit this form, our design team will create a personalized proposal featuring a digital rendering of your illuminated home. You'll receive this within 24 hours, with absolutely no obligation to proceed. We believe you'll love what you see.
+                    </p>
+                  </div>
+                  
+                  <div className="text-center">
+                    <Button 
+                      type="submit" 
+                      disabled={isSubmitting}
+                      className="bg-primary text-primary-foreground hover-elevate active-elevate-2 py-5 text-lg md:py-4 md:text-lg font-semibold w-full md:w-auto md:px-10 shadow-lg transition-all duration-200 transform hover:scale-[1.02] border border-primary-border"
+                      data-testid="button-submit-quote"
+                    >
+                      {isSubmitting ? 'Submitting...' : 'Get My Custom Quote'}
+                    </Button>
+                    <p className="text-xs text-muted-foreground mt-2">30 second form • No Obligations</p>
+                  </div>
+                </>
+              )}
             </form>
           </CardContent>
         </Card>
