@@ -234,9 +234,7 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
                       </div>
                     ))}
                   </div>
-                  <p className="text-xs text-muted-foreground">
-                    * Professional Christmas Lighting is an investment in making your holiday truly special. Our services start at $1250 minimum
-                  </p>
+                  <p className="text-xs text-muted-foreground">*Our services start at $1250 minimum to ensure premium quality</p>
                 </div>
               </div>
 
