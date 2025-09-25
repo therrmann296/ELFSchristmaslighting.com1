@@ -13,7 +13,7 @@ export default function FAQSection({ className = "" }: FAQSectionProps) {
   const faqs = [
     {
       question: "Do you have limited spots",
-      answer: "We do have a set number of spots at the start of the season, if we fill up your house will be added to our wait list and we will try our best to accomadate all houses on our waitlist but can't provide a guarantee that it can be done this year, so book early!"
+      answer: "We do have a set number of spots at the start of the season, if we fill up your house will be added to our wait list and we will try our best to accommodate all houses on the waitlist"
     },
     {
       question: "what is the typical price of your service",
