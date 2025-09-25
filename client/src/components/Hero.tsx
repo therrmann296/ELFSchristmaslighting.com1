@@ -27,9 +27,7 @@ export default function Hero({ className = "" }: HeroProps) {
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold leading-tight">
               Bellevue's Premier Christmas Light Installation Service
             </h1>
-            <p className="text-lg opacity-90">
-              Custom designs. Professional installation. Complete seasonal care. Zero hassle.
-            </p>
+            <p className="text-lg opacity-90">Custom cut designs. Professional installation. Complete seasonal care. Zero hassle.</p>
             
             
             <div className="flex flex-col items-center md:items-start gap-2">
