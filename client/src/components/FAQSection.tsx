@@ -12,11 +12,11 @@ interface FAQSectionProps {
 export default function FAQSection({ className = "" }: FAQSectionProps) {
   const faqs = [
     {
-      question: "Do you have limited spots",
+      question: "Do you have limited spots?",
       answer: "We do have a set number of spots at the start of the season, if we fill up your house will be added to our wait list and we will try our best to accommodate all houses on the waitlist"
     },
     {
-      question: "what is the typical price of your service",
+      question: "What is the typical price of your service?",
       answer: "The average ticket price is between $1500 - $2000 which allows us to spend the time and money on making a truly magical display. Price does range between $1000 to above $5000 and primarily depends on amount of lights, garland/wreaths, labor, and roof pitch."
     },
     {
