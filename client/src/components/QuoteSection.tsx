@@ -299,7 +299,7 @@ Reference gallery for inspiration:
                     </div>
 
                     <div>
-                      <Label htmlFor="photo">Upload a Photo of Your Home (optional)</Label>
+                      <Label htmlFor="photo">Upload a Photo of Your Home (Optional - Recommended)</Label>
                       <Input
                         id="photo"
                         type="file"
