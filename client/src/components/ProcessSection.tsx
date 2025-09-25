@@ -20,10 +20,13 @@ const ProcessStep = ({ step, title, subtitle, description, shouldReduceMotion }:
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          setIsVisible(entry.isIntersecting);
+          // Once visible, stay visible (don't reset to false)
+          if (entry.isIntersecting && !isVisible) {
+            setIsVisible(true);
+          }
         });
       },
-      { threshold: 0.3 }
+      { threshold: 0.2 } // Trigger earlier (20% instead of 30%)
     );
 
     if (ref.current) {
@@ -31,11 +34,22 @@ const ProcessStep = ({ step, title, subtitle, description, shouldReduceMotion }:
     }
 
     return () => observer.disconnect();
+  }, [isVisible]);
+
+  // Use CSS media query approach for responsive timing
+  const [isMobile, setIsMobile] = useState(false);
+  
+  useEffect(() => {
+    const checkDevice = () => setIsMobile(window.innerWidth < 768);
+    checkDevice(); // Initial check
+    window.addEventListener('resize', checkDevice);
+    return () => window.removeEventListener('resize', checkDevice);
   }, []);
 
-  // Progressive delays
-  const delay = shouldReduceMotion ? 0 : (step - 1) * 500; // 500ms increments
-  const duration = shouldReduceMotion ? 300 : 800; // 0.8s duration
+  // Responsive delays: faster on mobile, staggered on desktop
+  const baseDelay = isMobile ? 100 : 400; // Mobile: 100ms gaps, Desktop: 400ms gaps
+  const delay = shouldReduceMotion ? 0 : (step - 1) * baseDelay;
+  const duration = shouldReduceMotion ? 300 : 700; // Smooth duration
 
   const animationStyle = {
     opacity: isVisible ? 1 : 0,
@@ -44,7 +58,8 @@ const ProcessStep = ({ step, title, subtitle, description, shouldReduceMotion }:
       : shouldReduceMotion 
         ? 'translateY(0px) scale(1)' 
         : 'translateY(30px) scale(0.95)',
-    transition: `all ${duration}ms ease-out ${isVisible ? delay : 0}ms`
+    transition: `all ${duration}ms ease-out`,
+    transitionDelay: `${delay}ms` // Always apply the delay based on step number
   };
 
   return (
