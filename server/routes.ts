@@ -11,6 +11,8 @@ import multer from "multer";
 import path from "path";
 import fs from "fs/promises";
 import bcrypt from "bcryptjs";
+import { GoHighLevelService } from "./gohighlevel";
+import { EmailService } from "./emailService";
 
 const PgSession = ConnectPgSimple(session);
 
@@ -125,6 +127,129 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Save to database
       const quoteRequest = await storage.createQuoteRequest(validatedData);
+
+      // Initialize services
+      let ghlService: GoHighLevelService | null = null;
+      let emailService: EmailService | null = null;
+
+      try {
+        ghlService = new GoHighLevelService();
+      } catch (error) {
+        console.warn('[GHL] Service not available:', error);
+      }
+
+      try {
+        emailService = new EmailService();
+      } catch (error) {
+        console.warn('[Email] Service not available:', error);
+      }
+
+      // Process GoHighLevel integration
+      if (ghlService) {
+        try {
+          console.log('[GHL] Starting contact creation workflow...');
+          
+          // Parse name
+          const nameParts = validatedData.name.split(' ');
+          const firstName = nameParts[0];
+          const lastName = nameParts.slice(1).join(' ') || firstName;
+
+          // Parse address
+          const addressParts = ghlService.parseAddress(validatedData.address);
+          
+          // Create contact data
+          const contactData = {
+            firstName,
+            lastName,
+            email: validatedData.email,
+            phone: ghlService.normalizePhoneNumber(validatedData.phone),
+            ...addressParts,
+            locationId: process.env.GOHIGHLEVEL_LOCATION_ID!,
+            timezone: 'America/Los_Angeles', // PDT timezone
+            tags: ['Website Lead', 'Quote Request'],
+            source: `Website - ${ghlService.formatHearAbout(validatedData.hearAbout)}`,
+            customFields: {
+              'Additional Info': ghlService.formatAdditionalInfo(validatedData)
+            }
+          };
+
+          // Create contact in GoHighLevel
+          const contact = await ghlService.createContact(contactData);
+          console.log('[GHL] Contact created successfully:', contact.contact?.id);
+
+          // Upload photo if available
+          if (req.file && contact.contact?.id) {
+            try {
+              const fileBuffer = await fs.readFile(req.file.path);
+              await ghlService.uploadFile(contact.contact.id, {
+                contactId: contact.contact.id,
+                file: fileBuffer,
+                filename: req.file.originalname || 'property-photo.jpg',
+                contentType: req.file.mimetype || 'image/jpeg'
+              });
+              console.log('[GHL] Photo uploaded successfully');
+            } catch (fileError) {
+              console.error('[GHL] Photo upload failed:', fileError);
+            }
+          }
+
+          // Create opportunity (assuming default pipeline/stage IDs)
+          if (contact.contact?.id) {
+            try {
+              await ghlService.createOpportunity({
+                title: `Christmas Lighting - ${validatedData.name}`,
+                contactId: contact.contact.id,
+                locationId: process.env.GOHIGHLEVEL_LOCATION_ID!,
+                pipelineId: 'default', // You'll need to get the actual pipeline ID
+                stageId: 'leads', // You'll need to get the actual stage ID  
+                monetaryValue: ghlService.mapBudgetToValue(validatedData.budget)
+              });
+              console.log('[GHL] Opportunity created successfully');
+            } catch (oppError) {
+              console.error('[GHL] Opportunity creation failed:', oppError);
+            }
+          }
+
+        } catch (ghlError) {
+          console.error('[GHL] Integration failed:', ghlError);
+          // Don't fail the entire request if GHL fails
+        }
+      }
+
+      // Send email notification
+      if (emailService) {
+        try {
+          console.log('[Email] Sending quote notification...');
+          
+          const emailData = {
+            name: validatedData.name,
+            email: validatedData.email,
+            phone: validatedData.phone,
+            address: validatedData.address,
+            contactMethod: validatedData.contactMethod,
+            budget: validatedData.budget,
+            hearAbout: validatedData.hearAbout,
+            ideas: validatedData.ideas || undefined,
+            photoUrl: validatedData.photoUrl || undefined,
+            submissionId: quoteRequest.id,
+            submittedAt: new Date().toLocaleString('en-US', { 
+              timeZone: 'America/Los_Angeles',
+              dateStyle: 'full',
+              timeStyle: 'short'
+            })
+          };
+
+          const emailSent = await emailService.sendQuoteNotification(emailData);
+          if (emailSent) {
+            console.log('[Email] Quote notification sent successfully');
+          } else {
+            console.error('[Email] Failed to send quote notification');
+          }
+        } catch (emailError) {
+          console.error('[Email] Email service failed:', emailError);
+          // Don't fail the entire request if email fails
+        }
+      }
 
       res.json({ 
         success: true, 
