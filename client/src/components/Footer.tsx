@@ -22,7 +22,7 @@ export default function Footer({ className = "" }: FooterProps) {
               📞 (425) 224-6362
             </div>
             <div className="text-primary-foreground">
-              Support@ELFSchristmaslighting.com
+              ✉️ Support@ELFSchristmaslighting.com
             </div>
           </div>
           
@@ -76,9 +76,7 @@ export default function Footer({ className = "" }: FooterProps) {
           </div>
         </div>
         
-        <div className="mt-8 pt-6 border-t border-primary-foreground/30 text-center text-primary-foreground/85">
-          © 2024 E.L.F. Christmas Lighting. All rights reserved.
-        </div>
+        <div className="mt-8 pt-6 border-t border-primary-foreground/30 text-center text-primary-foreground/85">© 2025 E.L.F. Christmas Lighting. All rights reserved.</div>
       </div>
     </footer>
   );
