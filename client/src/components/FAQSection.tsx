@@ -12,6 +12,14 @@ interface FAQSectionProps {
 export default function FAQSection({ className = "" }: FAQSectionProps) {
   const faqs = [
     {
+      question: "Do you have limited spots",
+      answer: "We do have a set number of spots at the start of the season, if we fill up your house will be added to our wait list and we will try our best to accomadate all houses on our waitlist but can't provide a guarantee that it can be done this year, so book early!"
+    },
+    {
+      question: "what is the typical price of your service",
+      answer: "The average ticket price is between $1500 - $2000 which allows us to spend the time and money on making a truly magical display. Price does range between $1000 to above $5000 and primarily depends on amount of lights, garland/wreaths, labor, and roof pitch."
+    },
+    {
       question: "How quickly can you install my lights?",
       answer: "Most residential installations take 2-4 hours to complete. We schedule installations based on your availability and weather conditions, typically within 1-2 weeks of your consultation during peak season."
     },
