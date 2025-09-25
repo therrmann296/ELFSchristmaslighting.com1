@@ -46,7 +46,7 @@ export const insertQuoteRequestSchema = createInsertSchema(quoteRequests)
     contactMethod: z.enum(["phone", "email", "text"], {
       errorMap: () => ({ message: "Please select a preferred contact method" })
     }),
-    budget: z.enum(["1000-2000", "2000-3000", "3000-5000", "5000+"], {
+    budget: z.enum(["1250-1700", "1700-2500", "2500-3000", "3000+"], {
       errorMap: () => ({ message: "Please select a budget range" })
     }),
     hearAbout: z.enum(["rock-flyer", "yard-sign", "referral", "google", "facebook", "other"], {
@@ -63,6 +63,6 @@ export type QuoteRequest = typeof quoteRequests.$inferSelect;
 
 // Enums for frontend use
 export const CONTACT_METHODS = ["phone", "email", "text"] as const;
-export const BUDGET_RANGES = ["1000-2000", "2000-3000", "3000-5000", "5000+"] as const;
+export const BUDGET_RANGES = ["1250-1700", "1700-2500", "2500-3000", "3000+"] as const;
 export const HEAR_ABOUT_OPTIONS = ["rock-flyer", "yard-sign", "referral", "google", "facebook", "other"] as const;
 export const QUOTE_STATUSES = ["new", "contacted", "scheduled", "completed", "cancelled"] as const;

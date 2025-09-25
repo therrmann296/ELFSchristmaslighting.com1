@@ -29,7 +29,7 @@ interface QuoteFormData {
   name: string;           // e.g., "John Smith"
   email: string;          // e.g., "john@example.com"
   address: string;        // e.g., "123 Main St, Seattle, WA 98101"
-  budget: "1000-2000" | "2000-3000" | "3000-5000" | "5000+";
+  budget: "1250-1700" | "1700-2500" | "2500-3000" | "3000+";
   
   // Stage 2 Fields  
   phone: string;          // e.g., "+14255551234"
@@ -45,10 +45,10 @@ The form displays user-friendly labels but sends standardized values:
 
 | Display Label | Backend Value | Customer Expectation |
 |--------------|---------------|---------------------|
-| $1,250-1,500 Essential highlights | "1000-2000" | Basic lighting package |
-| $1,500-2,000 Roofline & features | "2000-3000" | Mid-tier package |
-| $2,000-2,500 Complete transformation | "3000-5000" | Premium package |
-| $2,500+ Premium estate package | "5000+" | Luxury package |
+| $1,250-1,700 Essential highlights | "1250-1700" | Basic lighting package |
+| $1,700-2,500 Roofline & features | "1700-2500" | Mid-tier package |
+| $2,500-3,000 Complete transformation | "2500-3000" | Premium package |
+| $3,000+ Premium estate package | "3000+" | Luxury package |
 
 ### Current Backend Integration
 
@@ -98,7 +98,7 @@ Send this custom payload to your GHL inbound webhook URL:
     "full_address": "123 Main St, Seattle, WA 98101"
   },
   "project": {
-    "budget_range": "2000-3000",
+    "budget_range": "1700-2500",
     "budget_display": "$1,500-2,000 Roofline & features",
     "estimated_value": 2500,
     "contact_preference": "text",
@@ -260,10 +260,10 @@ function parseAddress(fullAddress: string) {
 ```typescript
 function mapBudgetToValue(budgetRange: string): number {
   const budgetMap = {
-    "1000-2000": 1500,   // Midpoint
-    "2000-3000": 2500,   // Midpoint  
-    "3000-5000": 4000,   // Midpoint
-    "5000+": 7500        // Conservative estimate
+    "1250-1700": 1475,   // Midpoint
+    "1700-2500": 2100,   // Midpoint  
+    "2500-3000": 2750,   // Midpoint
+    "3000+": 4500        // Conservative estimate
   };
   
   return budgetMap[budgetRange as keyof typeof budgetMap] || 2000;
@@ -370,10 +370,10 @@ async function sendToGoHighLevelWebhook(quoteData: any, req: Request) {
 
 function getBudgetDisplay(budgetRange: string): string {
   const displayMap = {
-    "1000-2000": "$1,250-1,500 Essential highlights",
-    "2000-3000": "$1,500-2,000 Roofline & features", 
-    "3000-5000": "$2,000-2,500 Complete transformation",
-    "5000+": "$2,500+ Premium estate package"
+    "1250-1700": "$1,250-1,700 Essential highlights",
+    "1700-2500": "$1,700-2,500 Roofline & features", 
+    "2500-3000": "$2,500-3,000 Complete transformation",
+    "3000+": "$3,000+ Premium estate package"
   };
   return displayMap[budgetRange as keyof typeof displayMap] || budgetRange;
 }

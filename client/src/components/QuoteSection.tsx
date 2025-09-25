@@ -125,10 +125,10 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
 
   // Budget options with radio card design - values match backend schema
   const budgetOptions = [
-    { value: "1000-2000", title: "$1,250-1,500", subtitle: "Essential highlights" },
-    { value: "2000-3000", title: "$1,500-2,000", subtitle: "Roofline & features" },
-    { value: "3000-5000", title: "$2,000-2,500", subtitle: "Complete transformation" },
-    { value: "5000+", title: "$2,500+", subtitle: "Premium estate package" }
+    { value: "1250-1700", title: "$1,250-1,700", subtitle: "Essential highlights" },
+    { value: "1700-2500", title: "$1,700-2,500", subtitle: "Roofline & features" },
+    { value: "2500-3000", title: "$2,500-3,000", subtitle: "Complete transformation" },
+    { value: "3000+", title: "$3,000+", subtitle: "Premium estate package" }
   ];
 
   return (
