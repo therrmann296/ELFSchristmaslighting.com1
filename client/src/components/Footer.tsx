@@ -21,6 +21,9 @@ export default function Footer({ className = "" }: FooterProps) {
             <div className="text-primary-foreground">
               📞 (425) 224-6362
             </div>
+            <div className="text-primary-foreground">
+              Support@ELFSchristmaslighting.com
+            </div>
           </div>
           
           <div>
