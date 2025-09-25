@@ -52,6 +52,8 @@ export class GoHighLevelService {
     const headers = {
       'Authorization': `Bearer ${this.apiKey}`,
       'Content-Type': 'application/json',
+      'Version': '2021-07-28',
+      'Accept': 'application/json',
     };
 
     console.log(`[GHL API] ${method} ${endpoint}`);
@@ -96,6 +98,8 @@ export class GoHighLevelService {
     const url = `${this.baseUrl}/medias/upload-file/`;
     const headers = {
       'Authorization': `Bearer ${this.apiKey}`,
+      'Version': '2021-07-28',
+      'Accept': 'application/json',
     };
 
     console.log(`[GHL API] Uploading file for contact ${contactId}:`, fileData.filename);

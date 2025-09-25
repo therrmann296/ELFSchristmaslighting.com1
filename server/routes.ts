@@ -168,9 +168,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
             timezone: 'America/Los_Angeles', // PDT timezone
             tags: ['Website Lead', 'Quote Request'],
             source: `Website - ${ghlService.formatHearAbout(validatedData.hearAbout)}`,
-            customFields: {
-              'Additional Info': ghlService.formatAdditionalInfo(validatedData)
-            }
+            // Skip custom fields for now - would need actual field IDs from GHL
+            // customFields: {
+            //   'Additional Info': ghlService.formatAdditionalInfo(validatedData)
+            // }
           };
 
           // Create contact in GoHighLevel
@@ -193,21 +194,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
             }
           }
 
-          // Create opportunity (assuming default pipeline/stage IDs)
-          if (contact.contact?.id) {
+          // Create opportunity (skip for now until we get real pipeline/stage IDs)
+          if (contact.contact?.id && process.env.GHL_PIPELINE_ID && process.env.GHL_STAGE_ID) {
             try {
               await ghlService.createOpportunity({
                 title: `Christmas Lighting - ${validatedData.name}`,
                 contactId: contact.contact.id,
                 locationId: process.env.GOHIGHLEVEL_LOCATION_ID!,
-                pipelineId: 'default', // You'll need to get the actual pipeline ID
-                stageId: 'leads', // You'll need to get the actual stage ID  
+                pipelineId: process.env.GHL_PIPELINE_ID,
+                stageId: process.env.GHL_STAGE_ID,
                 monetaryValue: ghlService.mapBudgetToValue(validatedData.budget)
               });
               console.log('[GHL] Opportunity created successfully');
             } catch (oppError) {
               console.error('[GHL] Opportunity creation failed:', oppError);
             }
+          } else {
+            console.log('[GHL] Skipping opportunity creation - pipeline/stage IDs not configured');
           }
 
         } catch (ghlError) {

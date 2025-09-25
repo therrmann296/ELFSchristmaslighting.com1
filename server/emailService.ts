@@ -135,7 +135,7 @@ Submitted: ${data.submittedAt}
 
       const msg = {
         to: 'leads@elfschristmaslighting.com',
-        from: 'noreply@elfschristmaslighting.com',
+        from: 'leads@elfschristmaslighting.com', // Using same email as recipient since it's likely verified
         subject,
         text: textContent,
         html: htmlContent,
