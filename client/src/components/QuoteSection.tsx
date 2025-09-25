@@ -247,7 +247,7 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
                         <CheckCircle2 className="w-6 h-6 text-green-600 mr-2" />
                         <h3 className="text-xl font-semibold text-foreground">Perfect Your Vision</h3>
                       </div>
-                      <p className="text-sm text-muted-foreground">Help us create your dream display</p>
+                      <p className="text-sm text-muted-foreground">Keep going, just one more step!</p>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
