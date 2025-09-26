@@ -39,10 +39,30 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
     e.preventDefault();
     setIsSubmitting(true);
     
+    console.log('[FORM] Submitting quote request with data:', {
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      address: formData.address,
+      contactMethod: formData.contactMethod,
+      budget: formData.budget,
+      hearAbout: formData.hearAbout,
+      hasPhoto: !!formData.photo
+    });
+    
     try {
       // Validate all required fields
       if (!formData.name || !formData.email || !formData.phone || !formData.address || 
           !formData.contactMethod || !formData.budget || !formData.hearAbout) {
+        console.log('[FORM] Validation failed - missing fields:', {
+          name: !formData.name,
+          email: !formData.email,
+          phone: !formData.phone,
+          address: !formData.address,
+          contactMethod: !formData.contactMethod,
+          budget: !formData.budget,
+          hearAbout: !formData.hearAbout
+        });
         toast({
           title: "Missing Information",
           description: "Please fill in all required fields.",
@@ -51,6 +71,8 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
         setIsSubmitting(false);
         return;
       }
+      
+      console.log('[FORM] Validation passed, submitting to API...');
       
       // Create FormData for file upload
       const submitData = new FormData();
@@ -65,12 +87,15 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
       if (formData.photo) submitData.append('photo', formData.photo);
       
       // Submit to API
+      console.log('[FORM] Making API request to /api/quote-request...');
       const response = await fetch('/api/quote-request', {
         method: 'POST',
         body: submitData
       });
       
+      console.log('[FORM] API response status:', response.status);
       const result = await response.json();
+      console.log('[FORM] API response data:', result);
       
       if (result.success) {
         toast({
