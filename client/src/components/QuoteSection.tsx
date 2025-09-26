@@ -372,7 +372,6 @@ Reference gallery for inspiration:
                     >
                       {isSubmitting ? 'Submitting...' : 'Get My Custom Quote'}
                     </Button>
-                    <p className="text-xs text-muted-foreground mt-2">30 second form • No Obligations</p>
                   </div>
                 </>
               )}
