@@ -259,7 +259,7 @@ export default function QuoteSection({ className = "" }: QuoteSectionProps) {
                       </div>
                     ))}
                   </div>
-                  <p className="text-xs text-muted-foreground">*Our $1250 minimum allows us to maintain truly premium standards</p>
+                  <p className="text-xs text-muted-foreground">*Our $1250 minimum allows us to maintain our premium standards</p>
                 </div>
               </div>
 

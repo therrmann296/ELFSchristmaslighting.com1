@@ -40,6 +40,11 @@ export default function ReviewsSection({ className = "" }: ReviewsSectionProps) 
       stars: "★★★★★",
       review: "Last year I spent an entire weekend trying to put lights, almost fell off the roof, and still wasn't happy with my lights. This year we used ELF Christmas lighting and we could not be more pleased with the custom design and flawless installation. I went to work like usual and came home to my house completely ready for the holiday. Worth every penny!",
       author: "Jared L. • Bellevue"
+    },
+    {
+      stars: "★★★★★",
+      review: "We used E.L.F. this year and wow, what a difference from doing it ourselves. Not cheap but worth it. They handled everything including taking the lights down after New Years which I'm still happy about in March. The neighbors asked who did our house so that's saying something. Will use again.",
+      author: "Mark S. • Mercer Island"
     }
   ];
 
