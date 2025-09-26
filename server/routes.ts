@@ -485,6 +485,126 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Temporary test endpoint for GoHighLevel credentials
+  app.get('/api/test-ghl', async (req, res) => {
+    try {
+      console.log('[TEST] Testing GoHighLevel connection...');
+      
+      // Initialize the service to check credentials
+      const ghlService = new GoHighLevelService();
+      
+      // Test API connection by fetching location info
+      const locationId = process.env.GOHIGHLEVEL_LOCATION_ID;
+      if (!locationId) {
+        return res.json({
+          success: false,
+          message: 'GOHIGHLEVEL_LOCATION_ID not set',
+          hasApiKey: !!process.env.GOHIGHLEVEL_API_KEY,
+          hasLocationId: false
+        });
+      }
+
+      // Test the connection with a simple API call
+      const testUrl = `https://services.leadconnectorhq.com/locations/${locationId}`;
+      const testResponse = await fetch(testUrl, {
+        headers: {
+          'Authorization': `Bearer ${process.env.GOHIGHLEVEL_API_KEY}`,
+          'Version': '2021-07-28',
+          'Accept': 'application/json'
+        }
+      });
+
+      if (!testResponse.ok) {
+        return res.json({
+          success: false,
+          message: `GoHighLevel API test failed: ${testResponse.status} ${testResponse.statusText}`,
+          hasApiKey: !!process.env.GOHIGHLEVEL_API_KEY,
+          hasLocationId: true,
+          apiResponse: await testResponse.text()
+        });
+      }
+
+      const locationData = await testResponse.json();
+
+      // Test fetching pipelines
+      const pipelinesUrl = `https://services.leadconnectorhq.com/locations/${locationId}/pipelines`;
+      const pipelinesResponse = await fetch(pipelinesUrl, {
+        headers: {
+          'Authorization': `Bearer ${process.env.GOHIGHLEVEL_API_KEY}`,
+          'Version': '2021-07-28',
+          'Accept': 'application/json'
+        }
+      });
+
+      let pipelines = [];
+      if (pipelinesResponse.ok) {
+        const pipelinesData = await pipelinesResponse.json();
+        pipelines = pipelinesData.pipelines || [];
+      }
+
+      const result = {
+        success: true,
+        message: 'GoHighLevel connection successful!',
+        hasApiKey: true,
+        hasLocationId: true,
+        hasPipelineId: !!process.env.GHL_PIPELINE_ID,
+        hasStageId: !!process.env.GHL_STAGE_ID,
+        location: {
+          id: locationData.location?.id,
+          name: locationData.location?.name,
+          businessName: locationData.location?.businessName
+        },
+        pipelines: pipelines.map((p: any) => ({
+          id: p.id,
+          name: p.name,
+          stages: p.stages?.map((s: any) => ({ id: s.id, name: s.name })) || []
+        }))
+      };
+
+      // Write results to file so we can read them
+      const reportContent = `
+🎉 GOHIGHLEVEL CONNECTION TEST RESULTS:
+====================================
+✅ Connection Status: ${result.success ? 'SUCCESS' : 'FAILED'}
+🔑 API Key: ${result.hasApiKey ? 'CONFIGURED' : 'MISSING'}
+📍 Location ID: ${result.hasLocationId ? 'CONFIGURED' : 'MISSING'}
+🔄 Pipeline ID: ${result.hasPipelineId ? 'CONFIGURED' : 'MISSING'}
+📋 Stage ID: ${result.hasStageId ? 'CONFIGURED' : 'MISSING'}
+
+${result.location ? `🏢 LOCATION INFO:
+   Business Name: ${result.location.businessName}
+   Location Name: ${result.location.name}
+   Location ID: ${result.location.id}
+` : ''}
+${result.pipelines && result.pipelines.length > 0 ? `📊 AVAILABLE PIPELINES:
+${result.pipelines.map((pipeline: any, index: number) => `
+   ${index + 1}. Pipeline: "${pipeline.name}"
+      Pipeline ID: ${pipeline.id}
+${pipeline.stages && pipeline.stages.length > 0 ? `      Stages:
+${pipeline.stages.map((stage: any, stageIndex: number) => `         ${stageIndex + 1}. "${stage.name}" (ID: ${stage.id})`).join('\n')}` : ''}
+`).join('')}` : ''}
+====================================
+
+Test completed at: ${new Date().toISOString()}
+`;
+      
+      // Write to file
+      await fs.writeFile('ghl-test-results.txt', reportContent.trim());
+      console.log('[TEST] GoHighLevel test results written to ghl-test-results.txt');
+
+      res.json(result);
+
+    } catch (error) {
+      console.error('[TEST] GoHighLevel test failed:', error);
+      res.json({
+        success: false,
+        message: `Test failed: ${error instanceof Error ? error.message : 'Unknown error'}`,
+        hasApiKey: !!process.env.GOHIGHLEVEL_API_KEY,
+        hasLocationId: !!process.env.GOHIGHLEVEL_LOCATION_ID
+      });
+    }
+  });
+
   // Serve uploaded files
   app.use('/uploads', express.static('uploads'));
 
