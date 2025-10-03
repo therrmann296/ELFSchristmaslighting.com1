@@ -2,7 +2,7 @@
 
 ## Overview
 
-A comprehensive business website for E.L.F. Christmas Lighting, a Seattle-based premium Christmas light installation service. The application provides a complete online presence with service information, portfolio gallery, customer reviews, and quote request functionality. Built as a full-stack application with modern React frontend and Express backend, designed to convert visitors into customers through professional presentation and streamlined quote collection.
+A comprehensive business website for E.L.F. Christmas Lighting, a Seattle-based premium Christmas light installation service. The application provides a complete online presence with service information, portfolio gallery, customer reviews, and quote request functionality with automated email notifications. Built as a full-stack application with modern React frontend and Express backend, designed to convert visitors into customers through professional presentation and streamlined quote collection.
 
 ## User Preferences
 
@@ -23,6 +23,7 @@ Preferred communication style: Simple, everyday language.
 - **Language**: TypeScript for full-stack type consistency
 - **API Design**: RESTful API structure with /api prefix routing
 - **Storage Interface**: Abstracted storage layer supporting both in-memory and database implementations
+- **Email Notifications**: SendGrid integration for instant lead notifications to leads@elfschristmaslighting.com
 - **Development Tools**: Hot reload with Vite integration for seamless full-stack development
 
 ### Data Storage Solutions
@@ -60,7 +61,24 @@ Preferred communication style: Simple, everyday language.
 - **TanStack Query**: Server state management, caching, and synchronization
 - **Date-fns**: Date manipulation and formatting utilities
 
+### Email Services
+- **SendGrid**: Email notification system for quote requests
+- **From Address**: leads@elfschristmaslighting.com (verified sender)
+- **Notifications**: Formatted HTML and plain text emails with customer details
+- **Quote Data**: Name, contact info, budget, preferences, uploaded photos
+
 ### Asset Management
 - **Static Assets**: Organized image assets in attached_assets directory
 - **Image Optimization**: Vite-based asset processing and optimization
 - **Christmas Theming**: Custom holiday-themed imagery and design elements
+- **File Uploads**: Property photos uploaded via quote form, stored in uploads directory
+
+## Quote Request Workflow
+
+When a customer submits a quote request:
+1. **Form Validation**: Client-side and server-side validation of all required fields
+2. **Database Storage**: Quote saved to PostgreSQL database with unique ID
+3. **Email Notification**: Automated SendGrid email sent to leads@elfschristmaslighting.com
+4. **Customer Experience**: Success message displayed, form reset for next customer
+
+The system ensures reliable lead capture with database backup even if email delivery fails.
